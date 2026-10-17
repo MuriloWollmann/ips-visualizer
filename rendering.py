@@ -16,6 +16,39 @@ from transformation import (
 
 COR_PROCEDIMENTO = "#3b7dd8"
 
+TEXTO_AJUDA = """
+**Sobre o IPS Visualizer**
+
+Esta ferramenta organiza um documento *International Patient Summary* (IPS), \
+em formato FHIR, em uma visão por seção clínica.
+
+- **Alergias e intolerâncias:** cartões com o status de cada registro.
+- **Sumário de medicamentos:** linha do tempo; a linha vermelha tracejada marca o dia de hoje.
+- **Lista de problemas:** condições de saúde registradas.
+- **Resultados de diagnósticos:** diagnósticos com código CID, estadiamento e observações.
+- **Histórico de procedimentos:** linha do tempo por modalidade de tratamento.
+
+**Status:** 🔴 ativo · 🟡 inativo · 🟢 resolvido · ⚪ sem registro de alergia
+
+Os dados são processados durante a sessão e não são gravados em arquivo ou banco de dados.
+"""
+
+def render_help():
+    with st.popover("Sobre", icon=":material/help:"):
+        st.markdown(TEXTO_AJUDA)
+
+
+def render_summary(alergias, medicamentos, problemas, procedimentos):
+    contagens = [
+        ("Alergias", sum(1 for a in alergias if not a.is_absence)),
+        ("Medicamentos", len(medicamentos)),
+        ("Problemas", len(problemas)),
+        ("Procedimentos", len(procedimentos)),
+    ]
+    colunas = st.columns(len(contagens))
+    for coluna, (rotulo, valor) in zip(colunas, contagens):
+        with coluna:
+            st.metric(rotulo, valor, border=True)
 
 def _selo_status(status: str) -> str:
     if status == "Ativo":
