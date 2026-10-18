@@ -1,3 +1,4 @@
+import re
 from datetime import date, timedelta
 
 import pandas as pd
@@ -38,17 +39,52 @@ def render_help():
         st.markdown(TEXTO_AJUDA)
 
 
-def render_summary(alergias, medicamentos, problemas, procedimentos):
+def render_summary(alergias, medicamentos, problemas, diagnosticos, procedimentos):
     contagens = [
         ("Alergias", sum(1 for a in alergias if not a.is_absence)),
         ("Medicamentos", len(medicamentos)),
         ("Problemas", len(problemas)),
+        ("Diagnósticos", len(diagnosticos)),
         ("Procedimentos", len(procedimentos)),
     ]
     colunas = st.columns(len(contagens))
     for coluna, (rotulo, valor) in zip(colunas, contagens):
         with coluna:
             st.metric(rotulo, valor, border=True)
+
+
+def _escapar_markdown(texto: str) -> str:
+    return re.sub(r"([\\`*_{}\[\]()#+\-.!|>~$])", r"\\\1", texto)
+
+
+def render_observations(secao: str):
+    notas = st.session_state.setdefault("observacoes", {}).setdefault(secao, [])
+
+    for i, nota in enumerate(notas):
+        col_texto, col_remover = st.columns([9, 1], vertical_alignment="center")
+        with col_texto:
+            st.markdown(
+                f"*“{_escapar_markdown(nota['texto'])}”* "
+                f"— Observação do Usuário ({nota['data']})"
+            )
+        with col_remover:
+            if st.button(
+                "", key=f"remover_{secao}_{i}",
+                icon=":material/delete:", help="Remover observação",
+            ):
+                notas.pop(i)
+                st.rerun()
+
+    with st.form(key=f"form_obs_{secao}", clear_on_submit=True, border=False):
+        texto = st.text_input(
+            "Observação",
+            placeholder="Adicionar observação sobre esta seção...",
+            label_visibility="collapsed",
+        )
+        enviado = st.form_submit_button("Adicionar", icon=":material/note_add:")
+    if enviado and texto.strip():
+        notas.append({"texto": texto.strip(), "data": date.today().strftime("%d/%m/%Y")})
+        st.rerun()
 
 def _selo_status(status: str) -> str:
     if status == "Ativo":

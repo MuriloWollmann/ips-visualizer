@@ -5,6 +5,7 @@ from rendering import (
     render_diagnostic_results,
     render_help,
     render_medications,
+    render_observations,
     render_problems,
     render_procedures,
     render_summary,
@@ -19,33 +20,64 @@ with topo:
 with ajuda:
     render_help()
 
-raw_json = st.text_area("Cole aqui o Bundle IPS em JSON", height=200)
+fonte = st.segmented_control(
+    "Fonte dos dados",
+    ["Buscar via API", "Colar JSON"],
+    default="Colar JSON",
+    required=True,
+    label_visibility="collapsed",
+)
 
-if st.button("Processar JSON") and raw_json:
-    try:
-        mapper = IpsVisualizationMapper(raw_json)
-    except Exception as erro:
-        st.error(f"Não foi possível processar o documento: {erro}")
-    else:
-        alergias = mapper.map_allergies()
-        medicamentos = mapper.map_medications()
-        problemas = mapper.map_problems()
-        diagnosticos = mapper.map_diagnostic_results()
-        procedimentos = mapper.map_procedures()
+if fonte == "Buscar via API":
+    st.text_input("ID do paciente", disabled=True)
+    st.button("Gerar visualização", disabled=True)
+    st.caption("A busca via API ainda não está disponível. Use a opção Colar JSON.")
+else:
+    raw_json = st.text_area("Cole aqui o Bundle IPS em JSON", height=200)
 
-        render_summary(alergias, medicamentos, problemas, procedimentos)
+    if st.button("Processar JSON") and raw_json:
+        try:
+            mapper = IpsVisualizationMapper(raw_json)
+        except Exception as erro:
+            st.session_state.pop("dados", None)
+            st.session_state["observacoes"] = {}
+            st.error(f"Não foi possível processar o documento: {erro}")
+        else:
+            st.session_state["dados"] = {
+                "alergias": mapper.map_allergies(),
+                "medicamentos": mapper.map_medications(),
+                "problemas": mapper.map_problems(),
+                "diagnosticos": mapper.map_diagnostic_results(),
+                "procedimentos": mapper.map_procedures(),
+            }
+            st.session_state["observacoes"] = {}
 
-        with st.expander("Alergias e intolerâncias", expanded=True):
-            render_allergies(alergias)
+dados = st.session_state.get("dados")
+if dados:
+    render_summary(
+        dados["alergias"],
+        dados["medicamentos"],
+        dados["problemas"],
+        dados["diagnosticos"],
+        dados["procedimentos"],
+    )
 
-        with st.expander("Sumário de medicamentos", expanded=True):
-            render_medications(medicamentos)
+    with st.expander("Alergias e intolerâncias", expanded=True):
+        render_allergies(dados["alergias"])
+        render_observations("alergias")
 
-        with st.expander("Lista de problemas", expanded=True):
-            render_problems(problemas)
+    with st.expander("Sumário de medicamentos", expanded=True):
+        render_medications(dados["medicamentos"])
+        render_observations("medicamentos")
 
-        with st.expander("Resultados de diagnósticos", expanded=True):
-            render_diagnostic_results(diagnosticos)
+    with st.expander("Lista de problemas", expanded=True):
+        render_problems(dados["problemas"])
+        render_observations("problemas")
 
-        with st.expander("Histórico de procedimentos", expanded=True):
-            render_procedures(procedimentos)
+    with st.expander("Resultados de diagnósticos", expanded=True):
+        render_diagnostic_results(dados["diagnosticos"])
+        render_observations("diagnosticos")
+
+    with st.expander("Histórico de procedimentos", expanded=True):
+        render_procedures(dados["procedimentos"])
+        render_observations("procedimentos")
