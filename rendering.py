@@ -17,14 +17,13 @@ from transformation import (
 
 COR_PROCEDIMENTO = "#3b7dd8"
 
-TEXTO_AJUDA = """
-**Sobre o IPS Visualizer**
+TEXTO_SOBRE = """
 
 Esta ferramenta organiza um documento *International Patient Summary* (IPS), \
 em formato FHIR, em uma visão por seção clínica.
 
-- **Alergias e intolerâncias:** cartões com o status de cada registro.
 - **Sumário de medicamentos:** linha do tempo; a linha vermelha tracejada marca o dia de hoje.
+- **Alergias e intolerâncias:** cartões com o status de cada registro.
 - **Lista de problemas:** condições de saúde registradas.
 - **Resultados de diagnósticos:** diagnósticos com código CID, estadiamento e observações.
 - **Histórico de procedimentos:** linha do tempo por modalidade de tratamento.
@@ -34,15 +33,20 @@ em formato FHIR, em uma visão por seção clínica.
 Os dados são processados durante a sessão e não são gravados em arquivo ou banco de dados.
 """
 
+@st.dialog("Sobre o IPS Visualizer")
+def _mostrar_sobre():
+    st.markdown(TEXTO_SOBRE)
+
+
 def render_help():
-    with st.popover("Sobre", icon=":material/help:"):
-        st.markdown(TEXTO_AJUDA)
+    if st.button("Sobre", icon=":material/help:", width="stretch"):
+        _mostrar_sobre()
 
 
 def render_summary(alergias, medicamentos, problemas, diagnosticos, procedimentos):
     contagens = [
-        ("Alergias", sum(1 for a in alergias if not a.is_absence)),
         ("Medicamentos", len(medicamentos)),
+        ("Alergias", sum(1 for a in alergias if not a.is_absence)),
         ("Problemas", len(problemas)),
         ("Diagnósticos", len(diagnosticos)),
         ("Procedimentos", len(procedimentos)),
