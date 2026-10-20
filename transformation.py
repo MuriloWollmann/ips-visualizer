@@ -118,8 +118,11 @@ class IpsVisualizationMapper:
         _remover_narrativa(data)
         self.bundle = Bundle.model_validate(data)
 
+    def _entradas(self):
+        return self.bundle.entry or []
+
     def _recursos_do_tipo(self, tipo):
-        return [e.resource for e in self.bundle.entry if isinstance(e.resource, tipo)]
+        return [e.resource for e in self._entradas() if isinstance(e.resource, tipo)]
 
     # ---------- Alergias ----------
 
@@ -170,7 +173,7 @@ class IpsVisualizationMapper:
             return self._extrair_nome(med.medicationCodeableConcept, padrao)
         referencia = med.medicationReference.reference if med.medicationReference else None
         if referencia:
-            for entrada in self.bundle.entry:
+            for entrada in self._entradas():
                 recurso = entrada.resource
                 if not isinstance(recurso, Medication):
                     continue

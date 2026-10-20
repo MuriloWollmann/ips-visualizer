@@ -35,49 +35,61 @@ if fonte == "Buscar via API":
 else:
     raw_json = st.text_area("Cole aqui o Bundle IPS em JSON", height=200)
 
-    if st.button("Processar JSON") and raw_json:
-        try:
-            mapper = IpsVisualizationMapper(raw_json)
-        except Exception as erro:
-            st.session_state.pop("dados", None)
-            st.session_state["observacoes"] = {}
-            st.error(f"Não foi possível processar o documento: {erro}")
+    if st.button("Processar JSON"):
+        if not raw_json.strip():
+            st.warning("Cole um documento IPS em JSON antes de processar.")
         else:
-            st.session_state["dados"] = {
-                "alergias": mapper.map_allergies(),
-                "medicamentos": mapper.map_medications(),
-                "problemas": mapper.map_problems(),
-                "diagnosticos": mapper.map_diagnostic_results(),
-                "procedimentos": mapper.map_procedures(),
-            }
-            st.session_state["observacoes"] = {}
+            try:
+                mapper = IpsVisualizationMapper(raw_json)
+                novos_dados = {
+                    "alergias": mapper.map_allergies(),
+                    "medicamentos": mapper.map_medications(),
+                    "problemas": mapper.map_problems(),
+                    "diagnosticos": mapper.map_diagnostic_results(),
+                    "procedimentos": mapper.map_procedures(),
+                }
+            except Exception as erro:
+                st.session_state.pop("dados", None)
+                st.session_state["observacoes"] = {}
+                st.error(
+                    "Não foi possível processar o documento. Verifique se o conteúdo "
+                    "colado é um Bundle IPS em JSON válido."
+                )
+                with st.expander("Detalhes técnicos"):
+                    st.code(str(erro))
+            else:
+                st.session_state["dados"] = novos_dados
+                st.session_state["observacoes"] = {}
 
 dados = st.session_state.get("dados")
 if dados:
-    render_summary(
-        dados["alergias"],
-        dados["medicamentos"],
-        dados["problemas"],
-        dados["diagnosticos"],
-        dados["procedimentos"],
-    )
+    if not any(dados.values()):
+        st.info("Este documento não tem registros clínicos nas seções do IPS.")
+    else:
+        render_summary(
+            dados["alergias"],
+            dados["medicamentos"],
+            dados["problemas"],
+            dados["diagnosticos"],
+            dados["procedimentos"],
+        )
 
-    with st.expander("Alergias e intolerâncias", expanded=True):
-        render_allergies(dados["alergias"])
-        render_observations("alergias")
+        with st.expander("Sumário de medicamentos", expanded=True):
+            render_medications(dados["medicamentos"])
+            render_observations("medicamentos")
 
-    with st.expander("Sumário de medicamentos", expanded=True):
-        render_medications(dados["medicamentos"])
-        render_observations("medicamentos")
+        with st.expander("Alergias e intolerâncias", expanded=True):
+            render_allergies(dados["alergias"])
+            render_observations("alergias")
 
-    with st.expander("Lista de problemas", expanded=True):
-        render_problems(dados["problemas"])
-        render_observations("problemas")
+        with st.expander("Lista de problemas", expanded=True):
+            render_problems(dados["problemas"])
+            render_observations("problemas")
 
-    with st.expander("Resultados de diagnósticos", expanded=True):
-        render_diagnostic_results(dados["diagnosticos"])
-        render_observations("diagnosticos")
+        with st.expander("Resultados de diagnósticos", expanded=True):
+            render_diagnostic_results(dados["diagnosticos"])
+            render_observations("diagnosticos")
 
-    with st.expander("Histórico de procedimentos", expanded=True):
-        render_procedures(dados["procedimentos"])
-        render_observations("procedimentos")
+        with st.expander("Histórico de procedimentos", expanded=True):
+            render_procedures(dados["procedimentos"])
+            render_observations("procedimentos")
