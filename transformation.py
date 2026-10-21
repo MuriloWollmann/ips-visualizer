@@ -35,6 +35,27 @@ ORDEM_MODALIDADES = [
     MODALIDADE_OUTROS,
 ]
 
+SITUACAO_DESCONHECIDA = "Situação desconhecida"
+
+# MedicationStatement.status -> rótulo
+SITUACAO_MEDICAMENTO = {
+    "active": "Em uso",
+    "intended": "Planejado",
+    "completed": "Encerrado",
+    "stopped": "Interrompido",
+    "on-hold": "Em pausa",
+}
+
+# Procedure.status -> rótulo
+SITUACAO_PROCEDIMENTO = {
+    "preparation": "Planejado",
+    "in-progress": "Em andamento",
+    "completed": "Realizado",
+    "stopped": "Interrompido",
+    "on-hold": "Em pausa",
+    "not-done": "Não realizado",
+}
+
 
 def _remover_narrativa(obj):
     if isinstance(obj, dict):
@@ -83,7 +104,8 @@ class MedicationTimelineData:
     name: str
     dosage: str | None
     start: date | None
-    end: date | None  # None = medicamento em uso
+    end: date | None
+    situation: str  # Em uso, Planejado, Encerrado...
 
 
 @dataclass
@@ -93,6 +115,7 @@ class ProcedureTimelineData:
     start: date | None
     end: date | None
     is_period: bool  # True = performedPeriod; False = data única
+    situation: str  # Planejado, Em andamento, Realizado...
     note: str | None
 
 
@@ -164,8 +187,14 @@ class IpsVisualizationMapper:
                 dosage=dosagem,
                 start=inicio,
                 end=fim,
+                situation=self._situacao_medicamento(med.status, fim),
             ))
         return itens
+
+    def _situacao_medicamento(self, status, fim) -> str:
+        if status:
+            return SITUACAO_MEDICAMENTO.get(str(status), SITUACAO_DESCONHECIDA)
+        return "Encerrado" if fim is not None else "Em uso"
 
     def _extrair_nome_medicamento(self, med) -> str:
         padrao = "Medicamento não especificado"
@@ -204,9 +233,15 @@ class IpsVisualizationMapper:
                 start=inicio,
                 end=fim,
                 is_period=eh_periodo,
+                situation=self._situacao_procedimento(proc.status),
                 note=nota,
             ))
         return itens
+
+    def _situacao_procedimento(self, status) -> str:
+        if not status:
+            return SITUACAO_DESCONHECIDA
+        return SITUACAO_PROCEDIMENTO.get(str(status), SITUACAO_DESCONHECIDA)
 
     def _extrair_modalidade(self, code) -> str:
         if code is not None and code.coding:

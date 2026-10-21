@@ -64,7 +64,7 @@ else:
 dados = st.session_state.get("dados")
 if dados:
     if not any(dados.values()):
-        st.info("Este documento não tem registros clínicos nas seções do IPS.")
+        st.info("Informação indisponível em todas as seções deste documento.")
     else:
         render_summary(
             dados["alergias"],

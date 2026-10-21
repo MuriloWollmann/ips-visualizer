@@ -17,6 +17,20 @@ from transformation import (
 
 COR_PROCEDIMENTO = "#3b7dd8"
 
+CORES_MEDICAMENTO = {
+    "Em uso": "#2e9e5b",
+    "Planejado": "#3b7dd8",
+    "Encerrado": "#8a8f98",
+    "Interrompido": "#c0504d",
+    "Em pausa": "#d9a441",
+    "Situação desconhecida": "#c4c7cc",
+}
+
+MSG_INDISPONIVEL = (
+    "Informação indisponível. A origem não trouxe dados nesta seção, "
+    "o que não significa ausência clínica."
+)
+
 TEXTO_SOBRE = """
 
 Esta ferramenta organiza um documento *International Patient Summary* (IPS), \
