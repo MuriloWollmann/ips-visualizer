@@ -1,4 +1,5 @@
 import streamlit as st
+from export import render_export
 from transformation import IpsVisualizationMapper
 from rendering import (
     render_allergies,
@@ -51,6 +52,8 @@ else:
             except Exception as erro:
                 st.session_state.pop("dados", None)
                 st.session_state["observacoes"] = {}
+                st.session_state.pop("imagem_exportada", None)
+                st.session_state.pop("identificacao_exportacao", None)
                 st.error(
                     "Não foi possível processar o documento. Verifique se o conteúdo "
                     "colado é um Bundle IPS em JSON válido."
@@ -60,6 +63,8 @@ else:
             else:
                 st.session_state["dados"] = novos_dados
                 st.session_state["observacoes"] = {}
+                st.session_state.pop("imagem_exportada", None)
+                st.session_state.pop("identificacao_exportacao", None)
 
 dados = st.session_state.get("dados")
 if dados:
@@ -93,3 +98,5 @@ if dados:
         with st.expander("Histórico de procedimentos", expanded=True):
             render_procedures(dados["procedimentos"])
             render_observations("procedimentos")
+
+        render_export(dados)
