@@ -67,7 +67,7 @@ Significa que o documento não trouxe dados naquela seção. Isso **não** indic
 
 **Observações**
 
-Cada seção tem um campo para registrar uma observação, com um nome opcional. A observação aparece com o nome informado (ou "Observação do Usuário"), junto da data e da hora em que foi adicionada, e pode ser removida a qualquer momento.
+Cada seção tem um campo para registrar uma observação, com um nome opcional. A observação aparece com o nome informado (ou "Observação do Usuário"), junto da data e da hora em que foi adicionada, e pode ser editada ou removida a qualquer momento. Uma observação editada é identificada como tal, e a data e a hora mostradas continuam sendo as do primeiro registro.
 
 As observações são suas: não fazem parte do documento clínico e não são enviadas à ClickPalm nem a outro sistema. Elas existem apenas durante a sessão de uso e são descartadas ao processar outro documento ou ao fechar ou recarregar a página.
 
@@ -124,22 +124,40 @@ def _escapar_markdown(texto: str) -> str:
 
 def render_observations(secao: str):
     notas = st.session_state.setdefault("observacoes", {}).setdefault(secao, [])
+    chave_edicao = f"editando_{secao}"
+    em_edicao = st.session_state.get(chave_edicao)
+    if em_edicao is not None and em_edicao >= len(notas):
+        em_edicao = None
+        st.session_state.pop(chave_edicao, None)
 
     for i, nota in enumerate(notas):
+        if i == em_edicao:
+            _formulario_edicao(secao, i, nota, chave_edicao)
+            continue
         autor = nota.get("autor") or "Observação do Usuário"
         data_hora = nota.get("data_hora") or nota.get("data", "")
-        col_texto, col_remover = st.columns([9, 1], vertical_alignment="center")
+        if nota.get("editada"):
+            data_hora += ", editada"
+        col_texto, col_editar, col_remover = st.columns([9, 1, 1], vertical_alignment="center")
         with col_texto:
             st.markdown(
                 f"*“{_escapar_markdown(nota['texto'])}”* "
                 f"— {_escapar_markdown(autor)} ({data_hora})"
             )
+        with col_editar:
+            if st.button(
+                "", key=f"editar_{secao}_{i}",
+                icon=":material/edit:", help="Editar observação",
+            ):
+                st.session_state[chave_edicao] = i
+                st.rerun()
         with col_remover:
             if st.button(
                 "", key=f"remover_{secao}_{i}",
                 icon=":material/delete:", help="Remover observação",
             ):
                 notas.pop(i)
+                st.session_state.pop(chave_edicao, None)
                 st.rerun()
 
     with st.form(key=f"form_obs_{secao}", clear_on_submit=True, border=False):
@@ -166,6 +184,43 @@ def render_observations(secao: str):
             "data_hora": datetime.now(FUSO).strftime("%d/%m/%Y %H:%M"),
         })
         st.rerun()
+
+
+def _formulario_edicao(secao: str, i: int, nota: dict, chave_edicao: str):
+    """Formulário para alterar o texto e o nome de uma observação já salva."""
+    with st.form(key=f"form_edicao_{secao}_{i}", border=False):
+        col_texto, col_nome = st.columns([3, 1])
+        with col_texto:
+            texto = st.text_input(
+                "Editar observação",
+                value=nota["texto"],
+                label_visibility="collapsed",
+            )
+        with col_nome:
+            nome = st.text_input(
+                "Nome",
+                value=nota.get("autor", ""),
+                placeholder="Seu nome (opcional)",
+                label_visibility="collapsed",
+            )
+        col_salvar, col_cancelar, _ = st.columns([1, 1, 3])
+        salvar = col_salvar.form_submit_button("Salvar", icon=":material/check:")
+        cancelar = col_cancelar.form_submit_button("Cancelar", icon=":material/close:")
+    if cancelar:
+        st.session_state.pop(chave_edicao, None)
+        st.rerun()
+    if salvar:
+        if not texto.strip():
+            st.warning("A observação não pode ficar vazia. Para apagá-la, use o botão de remover.")
+        else:
+            novo_texto, novo_autor = texto.strip(), nome.strip()
+            if novo_texto != nota["texto"] or novo_autor != nota.get("autor", ""):
+                nota["texto"] = novo_texto
+                nota["autor"] = novo_autor
+                nota["editada"] = True
+                st.session_state["nome_usuario"] = novo_autor
+            st.session_state.pop(chave_edicao, None)
+            st.rerun()
 
 
 def _selo_status(status: str) -> str:

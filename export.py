@@ -98,7 +98,10 @@ def _linhas_observacoes(notas, largura_util):
         return []
     textos = [n["texto"] for n in notas]
     autores = [n.get("autor") or "Observação do Usuário" for n in notas]
-    datas = [n.get("data_hora") or n.get("data", "") for n in notas]
+    datas = [
+        (n.get("data_hora") or n.get("data", "")) + (", editada" if n.get("editada") else "")
+        for n in notas
+    ]
     linha = _linha_tabela(
         ["Observação", "Autor", "Data e hora"],
         [textos, autores, datas],
