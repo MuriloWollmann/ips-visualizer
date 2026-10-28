@@ -1,4 +1,5 @@
 import re
+import textwrap
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -11,12 +12,15 @@ from transformation import (
     ORDEM_MODALIDADES,
     AllergyCardData,
     DiagnosticCardData,
+    DocumentData,
     MedicationTimelineData,
+    PatientData,
     ProblemCardData,
     ProcedureTimelineData,
 )
 
-COR_PROCEDIMENTO = "#3b7dd8"
+COR_PROCEDIMENTO = "#3b7dd8"  # períodos (barras)
+COR_PROCEDIMENTO_PONTO = "#e08a2e"  # data única ou sem término (losangos)
 
 FUSO = ZoneInfo("America/Sao_Paulo")
 
@@ -29,19 +33,32 @@ CORES_MEDICAMENTO = {
     "Situação desconhecida": "#c4c7cc",
 }
 
+CORES_DIAGNOSTICO = {
+    "Ativo": "#c0504d",
+    "Inativo": "#d9a441",
+    "Resolvido": "#2e9e5b",
+}
+
+VERSAO = "1.0.0"
+
+FONTE_API = "api"
+FONTE_JSON = "json"
+
 MSG_INDISPONIVEL = (
     "Informação indisponível. A origem não trouxe dados nesta seção, "
     "o que não significa ausência clínica."
 )
 
 TEXTO_SOBRE = """
+*Versão {versao}*
+
 **O que é esta ferramenta**
 
 O IPS Visualizer foi desenvolvido para visualizar documentos *International Patient Summary* (IPS) gerados a partir de dados da plataforma ClickPalm. O IPS é um resumo clínico padronizado, em formato FHIR; a ferramenta mostra o conteúdo organizado por seção, com gráficos e cartões. Ela apresenta o que o documento traz: não altera, não corrige e não interpreta clinicamente os dados.
 
 **Fonte dos dados**
 
-O documento pode ser obtido pelas opções do seletor no topo da página, que são a consulta à plataforma ClickPalm e a colagem direta do documento em formato JSON. A disponibilidade de cada opção aparece no próprio seletor.
+O documento pode ser obtido pelas opções do seletor no topo da página, que são a consulta à API da plataforma ClickPalm, pelo ID do paciente, e a colagem direta do documento em formato JSON. A consulta à API só fica disponível quando o acesso foi configurado no computador onde a ferramenta roda; sem isso, o campo aparece desabilitado e a colagem de JSON continua funcionando. A consulta é feita no momento do pedido, e o documento não é guardado.
 
 Os dados exibidos são os que a plataforma de origem registra e disponibiliza; a ferramenta não os complementa.
 
@@ -56,10 +73,14 @@ Se o documento não puder ser lido, a ferramenta avisa e deixa os detalhes técn
 **O que você vê**
 
 - **Resumo no topo:** quantos registros existem em cada seção. O traço "—" indica que não há informação disponível naquela seção.
-- **Seções:** clique no título para recolher ou expandir. Itens com datas aparecem em linhas do tempo; os demais, em cartões.
-- **Detalhes:** nos gráficos, passe o mouse sobre uma barra ou marcador para ver mais informações do item.
+- **Seções:** clique no título para recolher ou expandir. Itens com datas aparecem em linhas do tempo (medicamentos, diagnósticos e procedimentos); os demais, em cartões. Logo acima do resumo ficam o nome e a idade do paciente, quando o documento os traz (os demais dados, como CPF, contato e endereço, ficam recolhidos em \"Dados do paciente\"), e uma linha sobre a origem (API ou JSON colado) e a data de geração do documento.
+- **Detalhes:** nos gráficos, passe o mouse sobre uma barra ou marcador para ver mais informações do item. Nos diagnósticos, que aparecem somente na linha do tempo, isso mostra a descrição, o estadiamento, as datas e a observação.
+- **Alergias:** mostram a data de início e, quando o documento informa que a alergia não foi confirmada, o aviso "Não confirmada".
 - **Registros sem data:** itens sem data não entram no gráfico e aparecem em uma lista logo abaixo dele.
 - **Situação:** a situação de cada item (por exemplo, em uso ou encerrado) vem do próprio documento.
+- **Ordem:** alergias, medicamentos, diagnósticos e procedimentos aparecem em ordem cronológica, do início mais antigo ao mais recente, com os itens sem data no fim. Na lista de problemas, os ativos vêm primeiro. Períodos muito curtos ganham uma largura mínima no gráfico para continuarem visíveis; as datas exatas estão na tabela e ao passar o mouse.
+- **Mesmo diagnóstico mais de uma vez:** se o mesmo CID aparece mais de uma vez no documento (por exemplo, uma recidiva), cada registro é uma barra própria, na mesma linha do gráfico, e uma linha própria na tabela do PDF. O mesmo vale para um medicamento retomado depois de interrompido.
+- **Procedimentos:** períodos aparecem como barras azuis, e datas únicas ou sem término como losangos laranja.
 
 **"Informação indisponível"**
 
@@ -71,17 +92,17 @@ Cada seção tem um campo para registrar uma observação, com um nome opcional.
 
 As observações são suas: não fazem parte do documento clínico e não são enviadas à ClickPalm nem a outro sistema. Elas existem apenas durante a sessão de uso e são descartadas ao processar outro documento ou ao fechar ou recarregar a página.
 
-**Imagem do resumo**
+**PDF do resumo**
 
-Depois de processar um documento, é possível gerar uma imagem com todas as seções, os gráficos, os detalhes em forma de texto e as observações, e então baixá-la.
+Depois de processar um documento, é possível gerar um PDF de uma página com o cabeçalho, o resumo com a contagem de registros, todas as seções, os gráficos, os detalhes de cada item em tabelas e as observações, e então baixá-lo.
 
-- A identificação é um campo opcional e livre: o que você digitar aparece no cabeçalho da imagem. A ferramenta não identifica o paciente por conta própria.
-- A imagem mostra o estado do momento em que foi gerada. Se você alterar as observações ou a identificação depois, gere a imagem de novo.
-- Se você incluir dados pessoais na imagem, trate o arquivo conforme as regras de proteção de dados aplicáveis (LGPD).
+- O nome e a idade do paciente só entram no PDF se você marcar a opção "Incluir nome e idade do paciente no PDF". Uma segunda opção, "Incluir demais dados do paciente", acrescenta nascimento, sexo, CPF, identificador, contatos e endereço. As duas vêm desmarcadas.
+- O PDF mostra o estado do momento em que foi gerado. Se você alterar as observações ou essa opção depois, gere o PDF de novo.
+- Se você incluir dados pessoais no PDF, trate o arquivo conforme as regras de proteção de dados aplicáveis (LGPD).
 
 **Privacidade**
 
-Esta versão não grava o documento nem as observações em arquivo ou banco de dados: o conteúdo fica disponível apenas durante a sessão de uso.
+Esta versão não grava o documento nem as observações em arquivo ou banco de dados: o conteúdo fica disponível apenas durante a sessão de uso. Na consulta à API, a ferramenta lê o documento diretamente da ClickPalm e não guarda uma cópia.
 
 **Importante**
 
@@ -90,12 +111,86 @@ A ferramenta é um apoio à leitura. Ela não substitui o documento original nem
 
 @st.dialog("Sobre o IPS Visualizer")
 def _mostrar_sobre():
-    st.markdown(TEXTO_SOBRE)
+    st.markdown(TEXTO_SOBRE.replace("{versao}", VERSAO))
 
 
 def render_help():
     if st.button("Sobre", icon=":material/help:", width="stretch"):
         _mostrar_sobre()
+
+
+def texto_paciente(paciente: PatientData | None) -> str | None:
+    if paciente is None:
+        return None
+    if paciente.age is None:
+        return paciente.name
+    return f"{paciente.name} · {paciente.age} {'ano' if paciente.age == 1 else 'anos'}"
+
+
+def texto_documento(documento: DocumentData | None, fonte: str | None) -> str | None:
+    """Linha discreta sobre a origem do documento (API ou JSON colado)."""
+    gerado = documento.generated_at if documento else None
+    data = gerado.astimezone(FUSO).strftime("%d/%m/%Y %H:%M") if gerado else None
+    if fonte == FONTE_API:
+        texto = "Documento gerado pela API da ClickPalm"
+    elif fonte == FONTE_JSON:
+        texto = "Documento fornecido em JSON"
+        if data:
+            texto += ", gerado"
+    else:
+        return None
+    if data:
+        texto += f" em {data}"
+    return texto
+
+
+def texto_resumo(dados) -> str:
+    """Contagens por seção, em uma linha (usada no fim do PDF)."""
+    alergias = dados["alergias"]
+    itens = [
+        ("Medicamentos", _contagem(dados["medicamentos"])),
+        ("Alergias", _contagem(alergias, sum(1 for a in alergias if not a.is_absence))),
+        ("Problemas", _contagem(dados["problemas"])),
+        ("Diagnósticos", _contagem(dados["diagnosticos"])),
+        ("Procedimentos", _contagem(dados["procedimentos"])),
+    ]
+    return " · ".join(f"{rotulo}: {valor}" for rotulo, valor in itens)
+
+
+def _grupos_dados_paciente(paciente: PatientData | None) -> list[list[str]]:
+    """Dados do paciente além de nome e idade: [dados pessoais, contato e endereço]."""
+    if paciente is None:
+        return []
+    pessoais = []
+    if paciente.birth_date:
+        pessoais.append(f"Nascimento: {paciente.birth_date}")
+    if paciente.gender:
+        pessoais.append(f"Sexo: {paciente.gender}")
+    pessoais += [f"{rotulo}: {valor}" for rotulo, valor in paciente.identifiers]
+    contato = [f"{rotulo}: {valor}" for rotulo, valor in paciente.contacts]
+    if paciente.address:
+        contato.append(f"Endereço: {paciente.address}")
+    return [grupo for grupo in (pessoais, contato) if grupo]
+
+
+def linhas_dados_paciente(paciente: PatientData | None) -> list[str]:
+    """Os mesmos dados em até duas linhas de texto (usadas no PDF)."""
+    return [" · ".join(grupo) for grupo in _grupos_dados_paciente(paciente)]
+
+
+def render_contexto(paciente: PatientData | None, documento: DocumentData | None, fonte: str | None):
+    linha = texto_paciente(paciente)
+    if linha:
+        st.markdown(f"**Paciente:** {linha}")
+        grupos = _grupos_dados_paciente(paciente)
+        if grupos:
+            with st.expander("Dados do paciente"):
+                for grupo in grupos:
+                    for item in grupo:
+                        st.markdown(f"- {_escapar_markdown(item)}")
+    doc = texto_documento(documento, fonte)
+    if doc:
+        st.caption(doc)
 
 
 def _contagem(itens, valor=None):
@@ -232,7 +327,8 @@ def _selo_status(status: str) -> str:
 
 
 def _selo_condicao(status: str) -> str | None:
-    # Condition.clinicalStatus chega sempre "active" nesta API: só mostra se houver informação
+    # As doenças do cadastro chegam sempre "active"; o diagnóstico pode chegar "inactive" (com
+    # data de fim). O selo só aparece quando o status traz informação.
     return None if status == "Ativo" else _selo_status(status)
 
 
@@ -249,6 +345,10 @@ def render_allergies(cartoes: list[AllergyCardData]):
                 st.caption("⚪ Sem registro de alergia")
             else:
                 st.caption(_selo_status(cartao.status))
+                if cartao.confirmation:
+                    st.caption(f"⚠️ {cartao.confirmation}")
+                if cartao.start_date:
+                    st.caption(f"Início: {cartao.start_date}")
 
 
 def render_problems(cartoes: list[ProblemCardData]):
@@ -270,15 +370,110 @@ def render_diagnostic_results(cartoes: list[DiagnosticCardData]):
         st.info(MSG_INDISPONIVEL)
         return
 
-    for cartao in cartoes:
-        with st.container(border=True):
-            st.markdown(f"**{cartao.cid_code} — {cartao.description}**")
-            selo = _selo_condicao(cartao.status)
-            if selo:
-                st.caption(selo)
-            st.markdown(f"**Estadiamento:** {cartao.staging or '–'}")
-            st.markdown(f"**Data de início:** {cartao.onset_date or '–'}")
-            st.markdown(f"**Observação:** {cartao.note or '–'}")
+    fig = figura_diagnosticos(cartoes)
+    if fig is not None:
+        st.plotly_chart(fig)
+
+    sem_data = [c for c in cartoes if c.start is None]
+    if sem_data:
+        st.caption("Registros sem data de início")
+        for c in sem_data:
+            texto = f"- **{c.cid_code}** — {c.description}"
+            if c.staging:
+                texto += f" · {c.staging}"
+            if c.note:
+                texto += f" · {c.note}"
+            st.markdown(texto)
+
+
+def _fim_minimo(inicio: date, fim: date, janela: tuple[date, date]) -> date:
+    """Garante que uma barra curta continue visível (cerca de 1,2% da janela do gráfico)."""
+    minimo = max(1, round((janela[1] - janela[0]).days * 0.012))
+    return max(fim, inicio + timedelta(days=minimo))
+
+
+def _fim_diagnostico(c: DiagnosticCardData, hoje: date):
+    """(data final da barra, texto do término) de um diagnóstico com início."""
+    if c.end is not None:
+        fim, texto = c.end, c.end.strftime("%d/%m/%Y")
+    elif c.status == "Ativo":
+        fim, texto = hoje, "em andamento"
+    else:
+        fim, texto = c.start, "não informado"
+    if fim <= c.start:
+        fim = c.start + timedelta(days=1)
+    return fim, texto
+
+
+def figura_diagnosticos(cartoes: list[DiagnosticCardData]):
+    """Linha do tempo dos diagnósticos que têm data de início (None se nenhum tem)."""
+    com_data = [c for c in cartoes if c.start is not None]
+    if not com_data:
+        return None
+    hoje = date.today()
+    janela = (min(c.start for c in com_data), max([hoje] + [c.end for c in com_data if c.end]))
+
+    # o mesmo CID (ex.: recidiva) fica na mesma linha, com uma barra por registro
+    rotulos = {}
+    linhas = []
+    for c in com_data:
+        titulo = f"{c.cid_code} — {c.description}"
+        if c.cid_code not in rotulos:
+            rotulos[c.cid_code] = "<br>".join(textwrap.wrap(titulo, width=26)) or titulo
+        rotulo = rotulos[c.cid_code]
+        fim, fim_txt = _fim_diagnostico(c, hoje)
+        fim = _fim_minimo(c.start, fim, janela)
+        linhas.append({
+            "Diagnóstico": rotulo,
+            "Título": titulo,
+            "Início": pd.Timestamp(c.start),
+            "Fim": pd.Timestamp(fim),
+            "Situação": c.status,
+            "Descrição": c.description,
+            "Estadiamento": c.staging or "–",
+            "Observação": c.note or "–",
+            "InícioTxt": c.start.strftime("%d/%m/%Y"),
+            "FimTxt": fim_txt,
+        })
+    df = pd.DataFrame(linhas)
+
+    fig = px.timeline(
+        df,
+        x_start="Início",
+        x_end="Fim",
+        y="Diagnóstico",
+        color="Situação",
+        color_discrete_map=CORES_DIAGNOSTICO,
+        category_orders={"Diagnóstico": list(dict.fromkeys(df["Diagnóstico"]))[::-1]},
+        custom_data=["Descrição", "Estadiamento", "InícioTxt", "FimTxt", "Observação", "Título"],
+    )
+    fig.update_traces(
+        hovertemplate=(
+            "<b>%{customdata[5]}</b><br>Estadiamento: %{customdata[1]}"
+            "<br>Início: %{customdata[2]}<br>Término: %{customdata[3]}"
+            "<br>Observação: %{customdata[4]}"
+            "<extra></extra>"
+        )
+    )
+    fig.update_yaxes(autorange="reversed", title=None)
+    fig.update_xaxes(title=None, tickformat="%m/%Y")
+    fig.add_shape(
+        type="line",
+        x0=pd.Timestamp(hoje), x1=pd.Timestamp(hoje),
+        y0=0, y1=1, yref="paper",
+        line=dict(color="#d64545", dash="dash", width=1),
+    )
+    fig.add_annotation(
+        x=pd.Timestamp(hoje), y=1, yref="paper",
+        text="hoje", showarrow=False, yanchor="bottom",
+        font=dict(color="#d64545"),
+    )
+    fig.update_layout(
+        height=120 + 40 * len(df) + 14 * sum(r.count('<br>') for r in df['Diagnóstico']),
+        margin=dict(l=0, r=0, t=30, b=0),
+        legend_title_text="",
+    )
+    return fig
 
 
 def figura_medicamentos(itens: list[MedicationTimelineData]):
@@ -287,6 +482,7 @@ def figura_medicamentos(itens: list[MedicationTimelineData]):
     if not com_data:
         return None
     hoje = date.today()
+    janela = (min(m.start for m in com_data), max([hoje] + [m.end for m in com_data if m.end]))
 
     linhas = []
     for m in com_data:
@@ -299,8 +495,7 @@ def figura_medicamentos(itens: list[MedicationTimelineData]):
         else:
             fim = m.start
             fim_txt = "não informado"
-        if fim <= m.start:
-            fim = m.start + timedelta(days=1)
+        fim = _fim_minimo(m.start, fim, janela)
         linhas.append({
             "Medicamento": m.name,
             "Início": pd.Timestamp(m.start),
@@ -319,6 +514,7 @@ def figura_medicamentos(itens: list[MedicationTimelineData]):
         y="Medicamento",
         color="Situação",
         color_discrete_map=CORES_MEDICAMENTO,
+        category_orders={"Medicamento": list(dict.fromkeys(df["Medicamento"]))[::-1]},
         custom_data=["Posologia", "InícioTxt", "FimTxt"],
     )
     fig.update_traces(
@@ -395,6 +591,7 @@ def figura_procedimentos(itens: list[ProcedureTimelineData]):
         return None
     hoje = date.today()
 
+    janela = (min(p.start for p in com_data), max([hoje] + [p.end for p in com_data if p.end]))
     barras = [p for p in com_data if _eh_barra(p)]
     pontos = [p for p in com_data if not _eh_barra(p)]
     presentes = {p.modality for p in com_data}
@@ -409,7 +606,7 @@ def figura_procedimentos(itens: list[ProcedureTimelineData]):
         fig.add_trace(go.Bar(
             y=[p.modality for p in barras],
             base=[pd.Timestamp(p.start) for p in barras],
-            x=[max(((p.end or hoje) - p.start).days, 1) * 86_400_000 for p in barras],
+            x=[(_fim_minimo(p.start, p.end or hoje, janela) - p.start).days * 86_400_000 for p in barras],
             orientation="h",
             marker_color=COR_PROCEDIMENTO,
             name="Período",
@@ -424,7 +621,7 @@ def figura_procedimentos(itens: list[ProcedureTimelineData]):
             y=[p.modality for p in pontos],
             x=[pd.Timestamp(p.start) for p in pontos],
             mode="markers",
-            marker=dict(symbol="diamond", size=14, color=COR_PROCEDIMENTO),
+            marker=dict(symbol="diamond", size=14, color=COR_PROCEDIMENTO_PONTO),
             name="Data única ou sem término",
             customdata=[
                 [p.description, _txt_datas_procedimento(p), p.note or "–"]

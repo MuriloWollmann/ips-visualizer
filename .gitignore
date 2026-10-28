@@ -179,3 +179,8 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Credenciais da API (nunca versionar)
+*.pem
+*.key
+.streamlit/secrets.toml

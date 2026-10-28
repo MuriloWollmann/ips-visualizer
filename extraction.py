@@ -1,0 +1,335 @@
+"""Obtenção do documento IPS na API FHIR da ClickPalm.
+
+O aplicativo entra na API como serviço de backend SMART: assina um JWT (client_assertion)
+com a chave privada, troca-o por um token de 5 minutos (client_credentials, escopo
+system/*.rs) e pede o resumo do paciente (GET /fhir/Patient/{id}/$summary).
+
+Esta camada só obtém o documento: devolve o JSON bruto, sem interpretar o conteúdo.
+"""
+import os
+import re
+import time
+import uuid
+from dataclasses import dataclass
+from urllib.parse import urlparse
+
+import jwt
+import requests
+
+ESCOPO = "system/*.rs"
+ALGORITMO = "RS384"
+TIMEOUT_TOKEN = 10
+TIMEOUT_FHIR = 30
+VALIDADE_ASSERTION = 120  # segundos; a API aceita no máximo 300
+MARGEM_TOKEN = 30  # pede outro token 30 s antes de vencer
+CACHE_DESCOBERTA = 300
+MAX_TENTATIVAS = 3
+ESPERA_MAXIMA = 10  # limite do Retry-After que o aplicativo aceita esperar
+BLOQUEIO_CREDENCIAIS = 60  # após invalid_client, não tenta de novo por este tempo
+
+VARIAVEIS = (
+    "CLICKPALM_BASE_URL",
+    "CLICKPALM_CLIENT_ID",
+    "CLICKPALM_KID",
+    "CLICKPALM_PRIVATE_KEY_PATH",
+)
+
+_ID_PACIENTE = re.compile(r"[1-9][0-9]{0,9}")
+
+
+class ErroApi(Exception):
+    """Falha ao obter o documento, com mensagem para o usuário e detalhes técnicos."""
+
+    def __init__(self, mensagem: str, detalhes: str = ""):
+        super().__init__(mensagem)
+        self.mensagem = mensagem
+        self.detalhes = detalhes
+
+
+@dataclass(frozen=True)
+class ConfigApi:
+    base_url: str
+    client_id: str
+    kid: str
+    caminho_chave: str
+
+
+def carregar_configuracao(*fontes) -> tuple["ConfigApi | None", list[str]]:
+    """Lê a configuração das fontes (a primeira que tiver o valor vence) e do ambiente.
+
+    Devolve (configuração, variáveis que faltam). Sem todas as variáveis, a
+    configuração é None e a busca via API fica indisponível.
+    """
+    valores = {}
+    for nome in VARIAVEIS:
+        valor = ""
+        for fonte in (*fontes, os.environ):
+            try:
+                candidato = fonte.get(nome) if fonte is not None else None
+            except Exception:  # st.secrets sem arquivo de segredos
+                candidato = None
+            if candidato and str(candidato).strip():
+                valor = str(candidato).strip()
+                break
+        valores[nome] = valor
+    faltando = [n for n, v in valores.items() if not v]
+    if faltando:
+        return None, faltando
+    return ConfigApi(
+        base_url=valores["CLICKPALM_BASE_URL"].rstrip("/"),
+        client_id=valores["CLICKPALM_CLIENT_ID"],
+        kid=valores["CLICKPALM_KID"],
+        caminho_chave=valores["CLICKPALM_PRIVATE_KEY_PATH"],
+    ), []
+
+
+def validar_id_paciente(texto: str) -> str:
+    id_paciente = (texto or "").strip()
+    if not _ID_PACIENTE.fullmatch(id_paciente):
+        raise ErroApi(
+            "Informe o ID do paciente: apenas números, sem zeros à esquerda, com até 10 dígitos."
+        )
+    return id_paciente
+
+
+def _host_local(url: str) -> bool:
+    return (urlparse(url).hostname or "") in ("localhost", "127.0.0.1", "::1")
+
+
+def _origem(url: str) -> tuple:
+    p = urlparse(url)
+    return (p.scheme, p.hostname, p.port)
+
+
+class ClickPalmClient:
+    def __init__(self, config: ConfigApi, sessao=None):
+        self.config = config
+        self._http = sessao or requests
+        self._descoberta_cache = None
+        self._descoberta_expira = 0.0
+        self._token_atual = None
+        self._token_expira = 0.0
+        self._bloqueado_ate = 0.0
+
+    # ---------- descoberta e token ----------
+
+    def _verificar_base(self):
+        base = self.config.base_url
+        esquema = urlparse(base).scheme
+        if esquema not in ("http", "https") or not urlparse(base).hostname:
+            raise ErroApi("O endereço da API (CLICKPALM_BASE_URL) não é válido.")
+        if esquema != "https" and not _host_local(base):
+            raise ErroApi(
+                "O endereço da API precisa usar HTTPS (somente o endereço local pode usar HTTP)."
+            )
+
+    def _descoberta(self) -> dict:
+        if self._descoberta_cache is not None and time.time() < self._descoberta_expira:
+            return self._descoberta_cache
+        self._verificar_base()
+        url = f"{self.config.base_url}/fhir/.well-known/smart-configuration"
+        try:
+            resposta = self._http.get(url, timeout=TIMEOUT_TOKEN)
+        except requests.RequestException as erro:
+            raise ErroApi(
+                "Não foi possível conectar à API da ClickPalm.", f"{type(erro).__name__}: {erro}"
+            ) from erro
+        if resposta.status_code != 200:
+            raise ErroApi(
+                "A API da ClickPalm não respondeu à descoberta de endereços.",
+                self._detalhes(resposta),
+            )
+        try:
+            dados = resposta.json()
+            endpoint = dados["token_endpoint"]
+        except (ValueError, KeyError, TypeError) as erro:
+            raise ErroApi(
+                "A resposta de descoberta da API não tem o formato esperado.", str(erro)
+            ) from erro
+        if _origem(endpoint) != _origem(self.config.base_url):
+            raise ErroApi(
+                "O endereço de autenticação informado pela API não corresponde ao endereço configurado.",
+                f"token_endpoint={endpoint}",
+            )
+        self._descoberta_cache = dados
+        self._descoberta_expira = time.time() + CACHE_DESCOBERTA
+        return dados
+
+    def _nova_assertion(self, endpoint_token: str) -> str:
+        try:
+            with open(self.config.caminho_chave, "rb") as arquivo:
+                chave = arquivo.read()
+        except OSError as erro:
+            raise ErroApi(
+                "Não foi possível ler o arquivo da chave privada (CLICKPALM_PRIVATE_KEY_PATH).",
+                type(erro).__name__,
+            ) from erro
+        agora = int(time.time())
+        claims = {
+            "iss": self.config.client_id,
+            "sub": self.config.client_id,
+            "aud": endpoint_token,  # a URL exata do endpoint de token
+            "iat": agora,
+            "exp": agora + VALIDADE_ASSERTION,
+            "jti": uuid.uuid4().hex,  # uso único: outro a cada chamada
+        }
+        try:
+            return jwt.encode(
+                claims, chave, algorithm=ALGORITMO, headers={"kid": self.config.kid, "typ": "JWT"}
+            )
+        except Exception as erro:  # chave em formato inválido
+            raise ErroApi(
+                "A chave privada não está em um formato válido (esperado: PEM RSA).",
+                type(erro).__name__,
+            ) from erro
+
+    def _token(self) -> str:
+        if self._token_atual and time.time() < self._token_expira - MARGEM_TOKEN:
+            return self._token_atual
+        if time.time() < self._bloqueado_ate:
+            raise ErroApi(
+                "As credenciais foram recusadas há pouco. Confira a configuração e aguarde "
+                "um minuto antes de tentar de novo."
+            )
+        endpoint = self._descoberta()["token_endpoint"]
+        for tentativa in range(MAX_TENTATIVAS):
+            resposta = self._pedir_token(endpoint)
+            if resposta.status_code == 200:
+                try:
+                    corpo = resposta.json()
+                    self._token_atual = corpo["access_token"]
+                    self._token_expira = time.time() + float(corpo.get("expires_in", 300))
+                except (ValueError, KeyError, TypeError) as erro:
+                    raise ErroApi(
+                        "A API respondeu ao pedido de token em um formato inesperado.", str(erro)
+                    ) from erro
+                return self._token_atual
+            if resposta.status_code in (429, 503) and tentativa < MAX_TENTATIVAS - 1:
+                self._esperar(resposta)
+                continue
+            self._erro_token(resposta)
+        raise ErroApi("Não foi possível obter autorização da API.")  # pragma: no cover
+
+    def _pedir_token(self, endpoint: str):
+        dados = {
+            "grant_type": "client_credentials",
+            "scope": ESCOPO,
+            "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+            "client_assertion": self._nova_assertion(endpoint),  # nova a cada tentativa
+        }
+        try:
+            return self._http.post(endpoint, data=dados, timeout=TIMEOUT_TOKEN)
+        except requests.RequestException as erro:
+            raise ErroApi(
+                "Não foi possível conectar à API da ClickPalm.", f"{type(erro).__name__}: {erro}"
+            ) from erro
+
+    def _erro_token(self, resposta):
+        try:
+            erro = (resposta.json() or {}).get("error", "")
+        except ValueError:
+            erro = ""
+        detalhes = self._detalhes(resposta)
+        if erro == "invalid_client":
+            self._bloqueado_ate = time.time() + BLOQUEIO_CREDENCIAIS
+            raise ErroApi(
+                "A API não reconheceu as credenciais deste aplicativo. Confira o CLIENT_ID, "
+                "o KID e a chave privada. Não repita a tentativa várias vezes: dez falhas "
+                "seguidas bloqueiam o acesso por cinco minutos.",
+                detalhes,
+            )
+        if erro in ("invalid_scope", "unauthorized_client"):
+            raise ErroApi(
+                "O cadastro deste aplicativo na API não permite o acesso de serviço "
+                f"({ESCOPO}). Peça ao responsável pela API para conferir o cadastro.",
+                detalhes,
+            )
+        if resposta.status_code in (429, 503):
+            raise ErroApi(
+                "A API está sobrecarregada ou indisponível no momento. Tente de novo em instantes.",
+                detalhes,
+            )
+        raise ErroApi("Não foi possível obter autorização da API.", detalhes)
+
+    # ---------- resumo do paciente ----------
+
+    def buscar_resumo(self, id_paciente: str) -> str:
+        """Devolve o JSON bruto do Bundle IPS (GET /fhir/Patient/{id}/$summary)."""
+        id_paciente = validar_id_paciente(id_paciente)
+        url = f"{self.config.base_url}/fhir/Patient/{id_paciente}/$summary"
+        renovou = False
+        for tentativa in range(MAX_TENTATIVAS):
+            resposta = self._get(url, self._token())
+            codigo = resposta.status_code
+            if codigo == 200:
+                return resposta.text
+            if codigo == 401 and not renovou:
+                self._token_atual = None  # vencido ou revogado: pede outro token uma vez
+                renovou = True
+                continue
+            if codigo in (429, 503) and tentativa < MAX_TENTATIVAS - 1:
+                self._esperar(resposta)
+                continue
+            self._erro_fhir(resposta)
+        raise ErroApi("Não foi possível obter o documento da API.")  # pragma: no cover
+
+    def _get(self, url: str, token: str):
+        try:
+            return self._http.get(
+                url,
+                headers={"Authorization": f"Bearer {token}", "Accept": "application/fhir+json"},
+                timeout=TIMEOUT_FHIR,
+            )
+        except requests.RequestException as erro:
+            raise ErroApi(
+                "Não foi possível conectar à API da ClickPalm.", f"{type(erro).__name__}: {erro}"
+            ) from erro
+
+    def _erro_fhir(self, resposta):
+        codigo = resposta.status_code
+        mensagens = {
+            400: "A API recusou o pedido. Confira o ID do paciente.",
+            401: "A API não aceitou a autorização deste aplicativo. Tente de novo; se persistir, "
+                 "confira a configuração.",
+            403: "O cadastro deste aplicativo não permite ler este paciente.",
+            404: "Paciente não encontrado na API.",
+            406: "A API não entrega o documento neste formato.",
+            412: "Mais de um paciente corresponde ao identificador informado.",
+            429: "Limite de requisições da API atingido. Aguarde alguns segundos e tente de novo.",
+            503: "A base clínica da ClickPalm está indisponível no momento. Tente de novo em instantes.",
+        }
+        mensagem = mensagens.get(
+            codigo,
+            "A API respondeu com um erro inesperado." if codigo >= 500
+            else "Não foi possível obter o documento da API.",
+        )
+        raise ErroApi(mensagem, self._detalhes(resposta))
+
+    # ---------- utilidades ----------
+
+    def _esperar(self, resposta):
+        try:
+            segundos = int(resposta.headers.get("Retry-After", "5"))
+        except ValueError:
+            segundos = 5
+        time.sleep(max(0, min(segundos, ESPERA_MAXIMA)))
+
+    @staticmethod
+    def _detalhes(resposta) -> str:
+        """Resumo técnico da resposta: status, id da requisição e a mensagem do servidor."""
+        partes = [f"HTTP {resposta.status_code}"]
+        id_requisicao = resposta.headers.get("X-Request-ID")
+        if id_requisicao:
+            partes.append(f"X-Request-ID: {id_requisicao}")
+        try:
+            corpo = resposta.json()
+        except ValueError:
+            corpo = None
+        if isinstance(corpo, dict):
+            if corpo.get("resourceType") == "OperationOutcome":
+                for item in corpo.get("issue", []):
+                    texto = (item.get("details") or {}).get("text") or item.get("diagnostics")
+                    partes.append(f"{item.get('code', '')}: {texto or ''}".strip(": "))
+            elif corpo.get("error"):
+                partes.append(f"{corpo['error']}: {corpo.get('error_description', '')}".strip(": "))
+        return "\n".join(partes)

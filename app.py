@@ -1,9 +1,14 @@
 import streamlit as st
 from export import render_export
+from extraction import ClickPalmClient, ErroApi, carregar_configuracao, validar_id_paciente
 from transformation import IpsVisualizationMapper
 from rendering import (
     render_allergies,
+    render_contexto,
     render_diagnostic_results,
+    FONTE_API,
+    VERSAO,
+    FONTE_JSON,
     render_help,
     render_medications,
     render_observations,
@@ -21,6 +26,40 @@ with topo:
 with ajuda:
     render_help()
 
+def limpar_resultado():
+    st.session_state["observacoes"] = {}
+    st.session_state.pop("pdf_exportado", None)
+
+
+def processar_documento(raw_json: str, mensagem_erro: str, fonte: str, detalhes_extra: str = ""):
+    """Interpreta o Bundle IPS e guarda o resultado. Qualquer falha limpa a visualização."""
+    try:
+        mapper = IpsVisualizationMapper(raw_json)
+        novos_dados = {
+            "alergias": mapper.map_allergies(),
+            "medicamentos": mapper.map_medications(),
+            "problemas": mapper.map_problems(),
+            "diagnosticos": mapper.map_diagnostic_results(),
+            "procedimentos": mapper.map_procedures(),
+        }
+        novo_contexto = {
+            "paciente": mapper.map_patient(),
+            "documento": mapper.map_document(),
+            "fonte": fonte,
+        }
+    except Exception as erro:
+        st.session_state.pop("dados", None)
+        st.session_state.pop("contexto", None)
+        limpar_resultado()
+        st.error(mensagem_erro)
+        with st.expander("Detalhes técnicos"):
+            st.code(f"{detalhes_extra}{erro}")
+    else:
+        st.session_state["dados"] = novos_dados
+        st.session_state["contexto"] = novo_contexto
+        limpar_resultado()
+
+
 fonte = st.segmented_control(
     "Fonte dos dados",
     ["Buscar via API", "Colar JSON"],
@@ -30,9 +69,42 @@ fonte = st.segmented_control(
 )
 
 if fonte == "Buscar via API":
-    st.text_input("ID do paciente", disabled=True)
-    st.button("Gerar visualização", disabled=True)
-    st.caption("A busca via API ainda não está disponível. Use a opção Colar JSON.")
+    configuracao, faltando = carregar_configuracao(st.secrets)
+    if configuracao is None:
+        st.text_input("ID do paciente", disabled=True)
+        st.button("Gerar visualização", disabled=True)
+        st.caption(
+            "A busca via API não está configurada neste computador. "
+            "Use a opção Colar JSON ou configure o acesso (consulte o README)."
+        )
+        with st.expander("Detalhes técnicos"):
+            st.code("Configuração ausente: " + ", ".join(faltando))
+    else:
+        id_paciente = st.text_input("ID do paciente", max_chars=10)
+        if st.button("Gerar visualização"):
+            try:
+                id_valido = validar_id_paciente(id_paciente)
+                cliente = st.session_state.get("cliente_api")
+                if cliente is None or cliente.config != configuracao:
+                    cliente = ClickPalmClient(configuracao)
+                    st.session_state["cliente_api"] = cliente
+                with st.spinner("Buscando o documento na API..."):
+                    documento = cliente.buscar_resumo(id_valido)
+            except ErroApi as erro:
+                st.session_state.pop("dados", None)
+                st.session_state.pop("contexto", None)
+                limpar_resultado()
+                st.error(erro.mensagem)
+                if erro.detalhes:
+                    with st.expander("Detalhes técnicos"):
+                        st.code(erro.detalhes)
+            else:
+                processar_documento(
+                    documento,
+                    "O documento foi obtido da API, mas não foi possível processá-lo.",
+                    FONTE_API,
+                    "Falha ao interpretar o documento recebido da API.\n",
+                )
 else:
     raw_json = st.text_area("Cole aqui o Bundle IPS em JSON", height=200)
 
@@ -40,34 +112,17 @@ else:
         if not raw_json.strip():
             st.warning("Cole um documento IPS em JSON antes de processar.")
         else:
-            try:
-                mapper = IpsVisualizationMapper(raw_json)
-                novos_dados = {
-                    "alergias": mapper.map_allergies(),
-                    "medicamentos": mapper.map_medications(),
-                    "problemas": mapper.map_problems(),
-                    "diagnosticos": mapper.map_diagnostic_results(),
-                    "procedimentos": mapper.map_procedures(),
-                }
-            except Exception as erro:
-                st.session_state.pop("dados", None)
-                st.session_state["observacoes"] = {}
-                st.session_state.pop("imagem_exportada", None)
-                st.session_state.pop("identificacao_exportacao", None)
-                st.error(
-                    "Não foi possível processar o documento. Verifique se o conteúdo "
-                    "colado é um Bundle IPS em JSON válido."
-                )
-                with st.expander("Detalhes técnicos"):
-                    st.code(str(erro))
-            else:
-                st.session_state["dados"] = novos_dados
-                st.session_state["observacoes"] = {}
-                st.session_state.pop("imagem_exportada", None)
-                st.session_state.pop("identificacao_exportacao", None)
+            processar_documento(
+                raw_json,
+                "Não foi possível processar o documento. Verifique se o conteúdo "
+                "colado é um Bundle IPS em JSON válido.",
+                FONTE_JSON,
+            )
 
 dados = st.session_state.get("dados")
+contexto = st.session_state.get("contexto") or {}
 if dados:
+    render_contexto(contexto.get("paciente"), contexto.get("documento"), contexto.get("fonte"))
     if not any(dados.values()):
         st.info("Informação indisponível em todas as seções deste documento.")
     else:
@@ -99,4 +154,7 @@ if dados:
             render_procedures(dados["procedimentos"])
             render_observations("procedimentos")
 
-        render_export(dados)
+        render_export(dados, contexto)
+
+st.divider()
+st.caption(f"IPS Visualizer · versão {VERSAO}")

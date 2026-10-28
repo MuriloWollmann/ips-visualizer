@@ -13,8 +13,14 @@ from rendering import (
     FUSO,
     _contagem,
     _txt_datas_procedimento,
+    figura_diagnosticos,
     figura_medicamentos,
     figura_procedimentos,
+    texto_documento,
+    VERSAO,
+    linhas_dados_paciente,
+    texto_paciente,
+    texto_resumo,
 )
 
 LARGURA = 1200
@@ -169,9 +175,17 @@ def _secao_alergias(itens, notas, largura_util):
     if not itens:
         linhas.append(_linha_mensagem(largura_util))
     else:
-        situacao = ["Sem registro de alergia" if a.is_absence else a.status for a in itens]
+        situacao = [
+            "Sem registro de alergia" if a.is_absence
+            else f"{a.status} · {a.confirmation.lower()}" if a.confirmation
+            else a.status
+            for a in itens
+        ]
         linhas.append(_linha_tabela(
-            ["Alergia", "Situação"], [[a.name for a in itens], situacao], [4, 2], largura_util
+            ["Alergia", "Início", "Situação"],
+            [[a.name for a in itens], [a.start_date or "–" for a in itens], situacao],
+            [4, 1.5, 2.5],
+            largura_util,
         ))
     linhas += _linhas_observacoes(notas, largura_util)
     return _secao("Alergias e intolerâncias", linhas)
@@ -194,16 +208,27 @@ def _secao_diagnosticos(itens, notas, largura_util):
     if not itens:
         linhas.append(_linha_mensagem(largura_util))
     else:
+        origem = figura_diagnosticos(itens)
+        if origem is not None:
+            rotulos = {str(rotulo) for traco in origem.data for rotulo in traco.y}
+            n_linhas = len(rotulos)
+            quebras = sum(rotulo.count("<br>") for rotulo in rotulos)
+            linhas.append({
+                "tipo": "xy", "titulo": "", "altura": 50 + 36 * n_linhas + 14 * quebras,
+                "origem": origem,
+            })
         linhas.append(_linha_tabela(
-            ["CID", "Descrição", "Estadiamento", "Início", "Observação"],
+            ["CID", "Descrição", "Estadiamento", "Início", "Fim", "Situação", "Observação"],
             [
                 [d.cid_code for d in itens],
                 [d.description for d in itens],
                 [d.staging or "–" for d in itens],
                 [d.onset_date or "–" for d in itens],
+                [d.end_date or "–" for d in itens],
+                [d.status for d in itens],
                 [d.note or "–" for d in itens],
             ],
-            [1, 3, 2, 1.3, 3.5],
+            [1, 3, 1.8, 1.3, 1.3, 1.2, 3],
             largura_util,
         ))
     linhas += _linhas_observacoes(notas, largura_util)
@@ -261,14 +286,15 @@ def _linha_hoje(fig, linha, hoje):
         pass  # detalhe decorativo: não pode impedir a exportação
 
 
-def gerar_imagem(dados, observacoes, identificacao="") -> bytes:
+def gerar_pdf(dados, observacoes, contexto=None) -> bytes:
     agora = datetime.now(FUSO)
     hoje = agora.date()
-    identificacao = identificacao.strip()[:120]
     tem_tempo = (
         any(m.start for m in dados["medicamentos"])
         or any(p.start for p in dados["procedimentos"])
+        or any(d.start for d in dados["diagnosticos"])
     )
+    contexto = contexto or {}
     margem_esq = 170 if tem_tempo else 24
     largura_util = LARGURA - margem_esq - MARGEM_DIR
 
@@ -345,28 +371,33 @@ def gerar_imagem(dados, observacoes, identificacao="") -> bytes:
             for traco in linha["tracos"]:
                 fig.add_trace(traco, row=i, col=1)
 
-    contagens = " · ".join(f"{rotulo} {valor}" for rotulo, valor in [
-        ("Medicamentos", _contagem(dados["medicamentos"])),
-        ("Alergias", _contagem(dados["alergias"], sum(1 for a in dados["alergias"] if not a.is_absence))),
-        ("Problemas", _contagem(dados["problemas"])),
-        ("Diagnósticos", _contagem(dados["diagnosticos"])),
-        ("Procedimentos", _contagem(dados["procedimentos"])),
-    ])
-
-    extra = 28 if identificacao else 0
+    linha_paciente = texto_paciente(contexto.get("paciente"))
+    linha_doc = texto_documento(contexto.get("documento"), contexto.get("fonte"))
+    # linhas opcionais do cabeçalho, de cima para baixo: (texto, tamanho, cor, altura da linha em px)
+    opcionais = []
+    if linha_paciente:
+        opcionais.append((f"<b>Paciente:</b> {html.escape(linha_paciente, quote=False)}", 14, "#222", 28))
+        if contexto.get("detalhes_paciente"):
+            for detalhe in linhas_dados_paciente(contexto.get("paciente")):
+                opcionais.append((html.escape(detalhe, quote=False), 12, "#444", 22))
+    extra = sum(altura for *_, altura in opcionais)
     margem_topo = MARGEM_TOPO + extra
 
     def y_px(px):
         return 1 + px / area  # px acima do topo da área dos blocos
 
-    cabecalho = [(150 + extra, "<b>IPS Visualizer — resumo clínico</b>", 24, "#222")]
-    if identificacao:
-        texto_id = html.escape(identificacao, quote=False)
-        cabecalho.append((146, f"<b>Identificação:</b> {texto_id}", 14, "#222"))
-    cabecalho += [
-        (118, contagens, 14, "#444"),
-        (92, f"Gerado em {agora:%d/%m/%Y às %H:%M}", 12, "#777"),
+    rodape_topo = f"PDF gerado em {agora:%d/%m/%Y às %H:%M}"
+    if linha_doc:
+        rodape_topo = f"{linha_doc} · {rodape_topo}"
+    cabecalho = [
+        (92, html.escape(rodape_topo, quote=False), 12, "#777"),
+        (118, f"<b>Resumo</b> — {texto_resumo(dados)}", 14, "#444"),
     ]
+    topo_atual = 118
+    for texto, tamanho, cor, altura in reversed(opcionais):
+        topo_atual += altura
+        cabecalho.append((topo_atual, texto, tamanho, cor))
+    cabecalho.append((topo_atual + 32, "<b>IPS Visualizer — resumo clínico</b>", 24, "#222"))
     for px, texto, tamanho, cor in cabecalho:
         fig.add_annotation(
             xref="paper", yref="paper", x=0, y=y_px(px),
@@ -380,7 +411,7 @@ def gerar_imagem(dados, observacoes, identificacao="") -> bytes:
     )
 
     tem_notas = any(observacoes.get(chave) for chave in observacoes)
-    rodape = "Documento IPS processado pelo IPS Visualizer."
+    rodape = f"Documento IPS processado pelo IPS Visualizer, versão {VERSAO}."
     if tem_notas:
         rodape += " Blocos em âmbar: observações do usuário, que não fazem parte do registro clínico de origem."
     fig.add_annotation(
@@ -400,61 +431,78 @@ def gerar_imagem(dados, observacoes, identificacao="") -> bytes:
         barmode="overlay",
         **legendas,
     )
-    return fig.to_image(format="png", scale=2)
+    return fig.to_image(format="pdf")
 
 
 # ---------- interface ----------
 
-def render_export(dados):
+def render_export(dados, contexto=None):
     st.divider()
+    contexto = contexto or {}
     observacoes = st.session_state.get("observacoes", {})
-    identificacao = st.text_input(
-        "Identificação na imagem (opcional)",
-        key="identificacao_exportacao",
-        max_chars=120,
-        placeholder="Ex.: nome do paciente ou número do prontuário",
-    ).strip()
+    tem_paciente = texto_paciente(contexto.get("paciente")) is not None
+    incluir = False
+    incluir_detalhes = False
+    if tem_paciente:
+        incluir = st.checkbox(
+            "Incluir nome e idade do paciente no PDF",
+            key="incluir_paciente_imagem",
+            help="Desmarcado, o PDF não traz dados que identifiquem o paciente.",
+        )
+        if linhas_dados_paciente(contexto.get("paciente")):
+            incluir_detalhes = st.checkbox(
+                "Incluir demais dados do paciente (nascimento, sexo, CPF, contato e endereço)",
+                key="incluir_dados_paciente",
+                disabled=not incluir,
+            ) and incluir
+    contexto_imagem = {
+        **contexto,
+        "paciente": contexto.get("paciente") if incluir else None,
+        "detalhes_paciente": incluir_detalhes,
+    }
 
-    if st.button("Gerar imagem completa", icon=":material/image:"):
-        with st.spinner("Gerando a imagem..."):
+    if st.button("Gerar PDF completo", icon=":material/picture_as_pdf:"):
+        with st.spinner("Gerando o PDF..."):
             try:
-                png = gerar_imagem(dados, observacoes, identificacao)
+                pdf = gerar_pdf(dados, observacoes, contexto_imagem)
             except Exception as erro:
-                st.session_state.pop("imagem_exportada", None)
+                st.session_state.pop("pdf_exportado", None)
                 texto = str(erro)
                 if "chrome" in texto.lower() or "kaleido" in texto.lower():
                     st.error(
-                        "Não foi possível gerar a imagem. A exportação precisa do "
+                        "Não foi possível gerar o PDF. A exportação precisa do "
                         "Google Chrome instalado no computador."
                     )
                 else:
                     st.error(
-                        f"Não foi possível gerar a imagem: {type(erro).__name__}: {texto[:300]}"
+                        f"Não foi possível gerar o PDF: {type(erro).__name__}: {texto[:300]}"
                     )
                 with st.expander("Detalhes técnicos"):
                     st.code(traceback.format_exc())
             else:
-                st.session_state["imagem_exportada"] = {
-                    "png": png,
+                st.session_state["pdf_exportado"] = {
+                    "pdf": pdf,
                     "observacoes": copy.deepcopy(observacoes),
-                    "identificacao": identificacao,
+                    "incluir_paciente": incluir,
+                    "incluir_detalhes": incluir_detalhes,
                 }
 
-    guardada = st.session_state.get("imagem_exportada")
+    guardada = st.session_state.get("pdf_exportado")
     if guardada:
         if (
             guardada["observacoes"] == observacoes
-            and guardada.get("identificacao", "") == identificacao
+            and guardada.get("incluir_paciente", False) == incluir
+            and guardada.get("incluir_detalhes", False) == incluir_detalhes
         ):
             st.download_button(
-                "Baixar imagem completa (com observações)",
-                data=guardada["png"],
-                file_name=f"resumo-ips-{datetime.now(FUSO):%Y%m%d-%H%M}.png",
-                mime="image/png",
+                "Baixar PDF completo (com observações)",
+                data=guardada["pdf"],
+                file_name=f"resumo-ips-{datetime.now(FUSO):%Y%m%d-%H%M}.pdf",
+                mime="application/pdf",
                 icon=":material/download:",
             )
         else:
             st.caption(
-                "As observações ou a identificação mudaram depois da última imagem gerada. "
-                "Gere a imagem de novo para incluí-las."
+                "As observações ou as opções do paciente mudaram depois da última "
+                "PDF gerado. Gere o PDF de novo para incluí-las."
             )

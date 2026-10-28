@@ -1,0 +1,4869 @@
+{
+  "resourceType": "Bundle",
+  "id": "a6d6fefa-2c37-508e-9539-840101ceb373",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips|2.0.1"
+    ]
+  },
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:a6d6fefa-2c37-508e-9539-840101ceb373"
+  },
+  "type": "document",
+  "timestamp": "2026-10-28T11:06:06+00:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:a4b73462-855c-5afd-8494-bb1bb985bd46",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "a4b73462-855c-5afd-8494-bb1bb985bd46",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Composition-uv-ips|2.0.1"
+          ]
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60591-5",
+              "display": "Patient summary Document"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "date": "2026-10-28T11:06:06+00:00",
+        "author": [
+          {
+            "reference": "urn:uuid:e2915437-9fe0-53d6-ba62-12a2213b1f14"
+          }
+        ],
+        "title": "Resumo Internacional do Paciente em 28/10/2026 11:06",
+        "custodian": {
+          "reference": "urn:uuid:e2915437-9fe0-53d6-ba62-12a2213b1f14"
+        },
+        "section": [
+          {
+            "title": "Resultados de Diagnósticos",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11450-4"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Resultados de Diagnósticos</p></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:84c32e35-ff4f-599d-ac08-c5d7a38f5fe3"
+              },
+              {
+                "reference": "urn:uuid:437299e7-ac0f-53de-9ff7-d9344947e76b"
+              },
+              {
+                "reference": "urn:uuid:a1b725d5-c53a-55fb-bc71-9e2851d48ebb"
+              },
+              {
+                "reference": "urn:uuid:94bb0dd2-7611-540b-974b-960390acdb7b"
+              },
+              {
+                "reference": "urn:uuid:d882ec22-57a1-5655-90db-52a932dffd8d"
+              },
+              {
+                "reference": "urn:uuid:59d98365-7d39-5afa-b2bc-acd54f476455"
+              },
+              {
+                "reference": "urn:uuid:78cd91d7-8b8e-5a21-96cf-8d3d4276a927"
+              }
+            ]
+          },
+          {
+            "title": "Lista de Problemas",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11348-0"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Lista de Problemas</p></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:a7a37255-b6b5-5a2f-94f9-a82fbd201c46"
+              },
+              {
+                "reference": "urn:uuid:9b686a68-d5ee-597d-b4b7-f3f26a9e993f"
+              },
+              {
+                "reference": "urn:uuid:6f37b5a4-d5db-5536-8fc4-00e74ae15f99"
+              },
+              {
+                "reference": "urn:uuid:fa4eb1e5-2e13-58ef-b76a-e3945a1880bf"
+              },
+              {
+                "reference": "urn:uuid:a091e3d5-92f2-50a6-a58d-1e1e0b8a743c"
+              },
+              {
+                "reference": "urn:uuid:97efdf33-310f-562a-a44f-5d6e79dc87bc"
+              },
+              {
+                "reference": "urn:uuid:8fb47ca9-e216-5305-ab68-9aa3f4423b03"
+              },
+              {
+                "reference": "urn:uuid:6029a022-543c-5f48-892e-ab378d62bd53"
+              },
+              {
+                "reference": "urn:uuid:2c0f5ed5-50d9-5818-aeba-f6d81bb1d844"
+              },
+              {
+                "reference": "urn:uuid:94ef733b-c08e-5230-9804-0c37149ef3d0"
+              },
+              {
+                "reference": "urn:uuid:0ba8be11-8133-59b9-8483-705f037ca1b8"
+              },
+              {
+                "reference": "urn:uuid:3d8da062-dd97-5aa6-956b-fdcbfcd6f961"
+              },
+              {
+                "reference": "urn:uuid:c324368d-1e69-52c0-975e-3f7d07a3b52a"
+              },
+              {
+                "reference": "urn:uuid:0b5fa8e3-718e-5e74-8ba1-7f9d622ce4b2"
+              },
+              {
+                "reference": "urn:uuid:659301eb-3071-53a2-ad78-83a51979ba12"
+              },
+              {
+                "reference": "urn:uuid:94217b9d-8058-5448-aa6d-812060a6579f"
+              },
+              {
+                "reference": "urn:uuid:0ae326fc-7af6-5312-a067-f35771165a18"
+              },
+              {
+                "reference": "urn:uuid:a26319ce-35ce-5f4d-b229-eaa08d04e391"
+              }
+            ]
+          },
+          {
+            "title": "Alergias",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "48765-2"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergias</p></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:eb8dcb35-0548-554a-8946-7d230cddcc6f"
+              },
+              {
+                "reference": "urn:uuid:29082938-12ae-5f46-8b66-58d06b62704c"
+              },
+              {
+                "reference": "urn:uuid:72b9cfa0-c068-59b8-84f1-1a1539b960ba"
+              },
+              {
+                "reference": "urn:uuid:3b5bc39c-777f-574d-a345-c5844aad6d34"
+              },
+              {
+                "reference": "urn:uuid:ee8a7256-cc9f-585c-bed4-717bdaf3a2d6"
+              },
+              {
+                "reference": "urn:uuid:c96da9d3-1718-51c6-93e0-3926d48594b4"
+              },
+              {
+                "reference": "urn:uuid:43b4804c-a1a2-51ad-8b70-df748cd54e71"
+              },
+              {
+                "reference": "urn:uuid:264ec224-6e18-51da-b948-b5cd35c0ef0d"
+              },
+              {
+                "reference": "urn:uuid:5f58722d-0e5c-57fb-863e-ce5dec46c2e9"
+              },
+              {
+                "reference": "urn:uuid:bbbc4cbf-00a6-5793-bdf5-f93b81fcc9f6"
+              },
+              {
+                "reference": "urn:uuid:655d6df5-1dfd-564a-befc-3915b8d1bc7b"
+              },
+              {
+                "reference": "urn:uuid:5683bbbe-c1e3-5733-862f-a123b9fc076f"
+              },
+              {
+                "reference": "urn:uuid:34f1b7ba-d3a9-5424-9899-7e90f733a4e1"
+              },
+              {
+                "reference": "urn:uuid:930ec406-69d1-5aad-9e73-590bec53dc75"
+              }
+            ]
+          },
+          {
+            "title": "Medicamentos",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "10160-0"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamentos</p></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:9aa9189d-9e36-5e88-af13-bf4918a10a8a"
+              },
+              {
+                "reference": "urn:uuid:13290a84-ea86-5221-b0a5-68c1d876d25f"
+              },
+              {
+                "reference": "urn:uuid:bfd2ac35-b1a8-5bdf-bcfd-e482d337761b"
+              },
+              {
+                "reference": "urn:uuid:32ad3d1b-bee6-5566-a85d-71be9d66a2e9"
+              },
+              {
+                "reference": "urn:uuid:8b22c248-ffce-5529-9267-20310e6808c5"
+              },
+              {
+                "reference": "urn:uuid:ac64c040-c2d4-5ecf-a500-8f1f805e640e"
+              },
+              {
+                "reference": "urn:uuid:fef73f6d-4265-5c9d-8e59-3266b5976a3d"
+              },
+              {
+                "reference": "urn:uuid:bd11598d-5fba-5ed8-939e-9a86a66b03b3"
+              },
+              {
+                "reference": "urn:uuid:7f701e49-7611-55c9-aacd-15f7bc9dd8c6"
+              },
+              {
+                "reference": "urn:uuid:2b8fdbd1-915f-598e-9634-c3b63d8a4b09"
+              },
+              {
+                "reference": "urn:uuid:bbb956d7-05a4-59e1-a8d3-b59e3bad23bd"
+              },
+              {
+                "reference": "urn:uuid:dc76730b-ea82-5075-ad71-4f9d89fa0489"
+              },
+              {
+                "reference": "urn:uuid:caa2685c-2ef8-54bf-a80f-53256278dca3"
+              },
+              {
+                "reference": "urn:uuid:daf6020f-0d9e-525b-903a-8d7370567395"
+              },
+              {
+                "reference": "urn:uuid:80fa5b0e-2842-5550-834c-9072d1be279d"
+              },
+              {
+                "reference": "urn:uuid:d595c1cc-37ff-5829-b6c8-016006348c1a"
+              },
+              {
+                "reference": "urn:uuid:9bf09580-2959-51a0-92af-ae4a3b0c0ad6"
+              },
+              {
+                "reference": "urn:uuid:840dc218-b638-559e-aa8c-643749a02831"
+              },
+              {
+                "reference": "urn:uuid:d779f9a3-93ce-5551-8f50-9f19c831ee54"
+              },
+              {
+                "reference": "urn:uuid:25f7debc-32cf-55fd-a71d-89a19fe61e75"
+              },
+              {
+                "reference": "urn:uuid:db24eaff-427d-59cb-80db-93133884b3cf"
+              },
+              {
+                "reference": "urn:uuid:c91102a0-741f-5f4d-9e2c-da96d8041153"
+              },
+              {
+                "reference": "urn:uuid:b6286001-04c4-5dca-9fb0-f71d185fd0a9"
+              },
+              {
+                "reference": "urn:uuid:daabd290-cf7a-5587-b189-9ad04717df14"
+              },
+              {
+                "reference": "urn:uuid:5d101f7c-bff9-54e5-947b-fe223f416ba4"
+              },
+              {
+                "reference": "urn:uuid:f611b930-9ac5-570e-a2d4-2bd79729be6b"
+              },
+              {
+                "reference": "urn:uuid:7e280835-d5be-5d12-9035-03b41724306f"
+              },
+              {
+                "reference": "urn:uuid:180a2c60-b579-5626-880f-ea102fe24fa2"
+              },
+              {
+                "reference": "urn:uuid:d33128bd-fead-5f20-9dc7-a014476381b2"
+              },
+              {
+                "reference": "urn:uuid:d7948a9f-8680-54b9-8d11-309c936f70b6"
+              }
+            ]
+          },
+          {
+            "title": "Procedimentos",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "47519-4"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimentos</p></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:413deb0c-7781-573b-8061-659492f186ad"
+              },
+              {
+                "reference": "urn:uuid:df8f7eb9-4e99-5ab2-8ea6-4533fbc47236"
+              },
+              {
+                "reference": "urn:uuid:084138bd-081f-5ec9-b71b-ed21e3ab1d85"
+              },
+              {
+                "reference": "urn:uuid:c438f796-21b5-5941-8420-9f3aef0d1178"
+              },
+              {
+                "reference": "urn:uuid:1b286dd6-5c26-50da-b923-9ebfdc8296c0"
+              },
+              {
+                "reference": "urn:uuid:79e474b1-c076-58e2-9afc-77e08c4f1349"
+              },
+              {
+                "reference": "urn:uuid:2bcc1b11-ce55-56d2-a3ca-2866be77fe28"
+              },
+              {
+                "reference": "urn:uuid:247c2ab8-3293-5e59-ab7f-997930fef59b"
+              },
+              {
+                "reference": "urn:uuid:c601b8aa-9682-551d-913f-dd026afade00"
+              },
+              {
+                "reference": "urn:uuid:0dbea00e-d9a4-5e8c-aa30-e1e4061f88be"
+              },
+              {
+                "reference": "urn:uuid:3ba03d4e-05e1-5bc9-b080-1218d61da31c"
+              },
+              {
+                "reference": "urn:uuid:698fb545-cde0-53fb-a0fe-215d7748a6f3"
+              },
+              {
+                "reference": "urn:uuid:1ab4986a-4767-5c9c-b398-7f16d040af10"
+              },
+              {
+                "reference": "urn:uuid:1175988e-bc1f-5b10-b394-6c27de12d8e0"
+              },
+              {
+                "reference": "urn:uuid:9fdb4c7f-399d-55af-a706-3a2d9f3942aa"
+              },
+              {
+                "reference": "urn:uuid:30843aa3-2bac-5e83-ba4e-8a80f076a3b9"
+              },
+              {
+                "reference": "urn:uuid:09b7c61a-6ded-504d-a313-24c464a3cccd"
+              },
+              {
+                "reference": "urn:uuid:24b6b2c8-74f3-5246-94fb-948527e5f5ee"
+              },
+              {
+                "reference": "urn:uuid:0a00d6e5-8938-59e0-b7b0-a531a9c75f3c"
+              },
+              {
+                "reference": "urn:uuid:362a147d-819f-57dd-8466-8083e3b8cdff"
+              },
+              {
+                "reference": "urn:uuid:f9810e9c-a241-52fc-bfc7-b2e629969919"
+              },
+              {
+                "reference": "urn:uuid:d8ef71ea-9f2b-501f-a448-d909888fa2bb"
+              },
+              {
+                "reference": "urn:uuid:bf9f9cde-82c2-52fc-8a76-a66ace286662"
+              },
+              {
+                "reference": "urn:uuid:a8c68c1a-ddd9-5a11-adac-9c9c8834c474"
+              },
+              {
+                "reference": "urn:uuid:e3b53311-a3f9-5314-8571-f72569ffb9a8"
+              },
+              {
+                "reference": "urn:uuid:5156eee5-cc89-5171-bf31-5c2ed4fca78f"
+              },
+              {
+                "reference": "urn:uuid:f5e28a3d-f5d0-5281-b398-f606a8340c76"
+              },
+              {
+                "reference": "urn:uuid:4ee97f5b-1e30-5911-93f4-6c608c7313a9"
+              },
+              {
+                "reference": "urn:uuid:b2575a29-62f8-5767-82e8-522fcd17a1af"
+              },
+              {
+                "reference": "urn:uuid:794e711f-8742-5534-991b-258ae2c94386"
+              },
+              {
+                "reference": "urn:uuid:5d6c9f76-1450-57f8-9108-58de55a08762"
+              },
+              {
+                "reference": "urn:uuid:58606d1f-b1f9-579e-9b65-ab06b170f258"
+              },
+              {
+                "reference": "urn:uuid:56226032-a31c-59b5-82db-4ec3d2258b36"
+              },
+              {
+                "reference": "urn:uuid:968876f1-e3e7-5ed1-b3d6-68d764315a07"
+              },
+              {
+                "reference": "urn:uuid:05c96da0-8495-5510-acc8-06665e8220a2"
+              }
+            ]
+          }
+        ],
+        "language": "pt-BR",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Resumo</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:eb8dcb35-0548-554a-8946-7d230cddcc6f",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "eb8dcb35-0548-554a-8946-7d230cddcc6f",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Dipirona"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Dipirona</p></div>"
+        },
+        "onsetDateTime": "1998-04-02",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:29082938-12ae-5f46-8b66-58d06b62704c",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "29082938-12ae-5f46-8b66-58d06b62704c",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Penicilina"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Penicilina</p></div>"
+        },
+        "onsetDateTime": "1975-01-01",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:72b9cfa0-c068-59b8-84f1-1a1539b960ba",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "72b9cfa0-c068-59b8-84f1-1a1539b960ba",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "resolved"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Camarão & frutos do mar"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Camarão & frutos do mar</p></div>"
+        },
+        "onsetDateTime": "2015-07-01",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3b5bc39c-777f-574d-a345-c5844aad6d34",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "3b5bc39c-777f-574d-a345-c5844aad6d34",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Látex"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Látex</p></div>"
+        },
+        "onsetDateTime": "2005-09-14",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ee8a7256-cc9f-585c-bed4-717bdaf3a2d6",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "ee8a7256-cc9f-585c-bed4-717bdaf3a2d6",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Contraste iodado"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Contraste iodado</p></div>"
+        },
+        "onsetDateTime": "2012-03-20",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c96da9d3-1718-51c6-93e0-3926d48594b4",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "c96da9d3-1718-51c6-93e0-3926d48594b4",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Ibuprofeno"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Ibuprofeno</p></div>"
+        },
+        "onsetDateTime": "2010-11-05",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:43b4804c-a1a2-51ad-8b70-df748cd54e71",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "43b4804c-a1a2-51ad-8b70-df748cd54e71",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Sulfa (sulfametoxazol + trimetoprima)"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Sulfa (sulfametoxazol + trimetoprima)</p></div>"
+        },
+        "onsetDateTime": "1990-06-30",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:264ec224-6e18-51da-b948-b5cd35c0ef0d",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "264ec224-6e18-51da-b948-b5cd35c0ef0d",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "resolved"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Amendoim"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Amendoim</p></div>"
+        },
+        "onsetDateTime": "1960-01-01",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5f58722d-0e5c-57fb-863e-ce5dec46c2e9",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "5f58722d-0e5c-57fb-863e-ce5dec46c2e9",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Poeira doméstica"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Poeira doméstica</p></div>"
+        },
+        "onsetDateTime": "1985-05-05",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bbbc4cbf-00a6-5793-bdf5-f93b81fcc9f6",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "bbbc4cbf-00a6-5793-bdf5-f93b81fcc9f6",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "resolved"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "unconfirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Ovo"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Ovo</p></div>"
+        },
+        "onsetDateTime": "1952-01-01",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:655d6df5-1dfd-564a-befc-3915b8d1bc7b",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "655d6df5-1dfd-564a-befc-3915b8d1bc7b",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Ácido acetilsalicílico"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Ácido acetilsalicílico</p></div>"
+        },
+        "onsetDateTime": "2019-02-11",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5683bbbe-c1e3-5733-862f-a123b9fc076f",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "5683bbbe-c1e3-5733-862f-a123b9fc076f",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "provisional"
+            }
+          ]
+        },
+        "code": {
+          "text": "Gadolínio (contraste de ressonância)"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Gadolínio (contraste de ressonância)</p></div>"
+        },
+        "onsetDateTime": "2021-08-09",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:34f1b7ba-d3a9-5424-9899-7e90f733a4e1",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "34f1b7ba-d3a9-5424-9899-7e90f733a4e1",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Anti-inflamatórios não esteroidais em geral, incluindo diclofenaco, naproxeno e cetoprofeno"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Anti-inflamatórios não esteroidais em geral, incluindo diclofenaco, naproxeno e cetoprofeno</p></div>"
+        },
+        "onsetDateTime": "2014-10-10",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:930ec406-69d1-5aad-9e73-590bec53dc75",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "930ec406-69d1-5aad-9e73-590bec53dc75",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "code": {
+          "text": "Picada de abelha"
+        },
+        "patient": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Alergia: Picada de abelha</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9aa9189d-9e36-5e88-af13-bf4918a10a8a",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "9aa9189d-9e36-5e88-af13-bf4918a10a8a",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Losartana"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Losartana</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "50 mg 1 comprimido ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2009-03-01"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:13290a84-ea86-5221-b0a5-68c1d876d25f",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "13290a84-ea86-5221-b0a5-68c1d876d25f",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Metformina"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Metformina</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "850 mg 2 vezes ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2005-06-10"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bfd2ac35-b1a8-5bdf-bcfd-e482d337761b",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "bfd2ac35-b1a8-5bdf-bcfd-e482d337761b",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "text": "Sinvastatina"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Sinvastatina</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "40 mg 1 comprimido à noite"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2008-01-15",
+          "end": "2018-04-30"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:32ad3d1b-bee6-5566-a85d-71be9d66a2e9",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "32ad3d1b-bee6-5566-a85d-71be9d66a2e9",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Atorvastatina"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Atorvastatina</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "20 mg 1 comprimido à noite"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2018-05-02"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8b22c248-ffce-5529-9267-20310e6808c5",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "8b22c248-ffce-5529-9267-20310e6808c5",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Anlodipino"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Anlodipino</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "5 mg 1 comprimido ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2012-09-01"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ac64c040-c2d4-5ecf-a500-8f1f805e640e",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "ac64c040-c2d4-5ecf-a500-8f1f805e640e",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "text": "Hidroclorotiazida"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Hidroclorotiazida</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "25 mg pela manhã"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2009-03-01",
+          "end": "2015-12-31"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fef73f6d-4265-5c9d-8e59-3266b5976a3d",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "fef73f6d-4265-5c9d-8e59-3266b5976a3d",
+        "status": "stopped",
+        "medicationCodeableConcept": {
+          "text": "Ácido acetilsalicílico"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Ácido acetilsalicílico</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "100 mg ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2010-01-01",
+          "end": "2022-03-10"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bd11598d-5fba-5ed8-939e-9a86a66b03b3",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "bd11598d-5fba-5ed8-939e-9a86a66b03b3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Apixabana"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Apixabana</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "5 mg 2 vezes ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2022-03-11"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7f701e49-7611-55c9-aacd-15f7bc9dd8c6",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "7f701e49-7611-55c9-aacd-15f7bc9dd8c6",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Carvedilol"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Carvedilol</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "6,25 mg 2 vezes ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2021-02-20"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2b8fdbd1-915f-598e-9634-c3b63d8a4b09",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "2b8fdbd1-915f-598e-9634-c3b63d8a4b09",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Furosemida"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Furosemida</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "40 mg pela manhã"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2021-02-20"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bbb956d7-05a4-59e1-a8d3-b59e3bad23bd",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "bbb956d7-05a4-59e1-a8d3-b59e3bad23bd",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Espironolactona"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Espironolactona</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "25 mg ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2021-06-01"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:dc76730b-ea82-5075-ad71-4f9d89fa0489",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "dc76730b-ea82-5075-ad71-4f9d89fa0489",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Omeprazol"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Omeprazol</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "20 mg em jejum"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2016-07-07"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:caa2685c-2ef8-54bf-a80f-53256278dca3",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "caa2685c-2ef8-54bf-a80f-53256278dca3",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Levotiroxina"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Levotiroxina</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "75 mcg em jejum"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2013-04-04"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:daf6020f-0d9e-525b-903a-8d7370567395",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "daf6020f-0d9e-525b-903a-8d7370567395",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "text": "Alopurinol"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Alopurinol</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "100 mg ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2017-08-01",
+          "end": "2020-01-20"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:80fa5b0e-2842-5550-834c-9072d1be279d",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "80fa5b0e-2842-5550-834c-9072d1be279d",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Tansulosina"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Tansulosina</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "0,4 mg à noite"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2015-10-10"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d595c1cc-37ff-5829-b6c8-016006348c1a",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "d595c1cc-37ff-5829-b6c8-016006348c1a",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "text": "Finasterida"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Finasterida</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "5 mg ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2015-10-10",
+          "end": "2016-05-01"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9bf09580-2959-51a0-92af-ae4a3b0c0ad6",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "9bf09580-2959-51a0-92af-ae4a3b0c0ad6",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Insulina NPH"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Insulina NPH</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "10 UI à noite"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2023-02-14"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:840dc218-b638-559e-aa8c-643749a02831",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "840dc218-b638-559e-aa8c-643749a02831",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Cálcio + vitamina D"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Cálcio + vitamina D</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "500 mg + 400 UI 2 vezes ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2019-09-09"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d779f9a3-93ce-5551-8f50-9f19c831ee54",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "d779f9a3-93ce-5551-8f50-9f19c831ee54",
+        "status": "on-hold",
+        "medicationCodeableConcept": {
+          "text": "Alendronato"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Alendronato</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "70 mg 1 vez por semana"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2019-09-09"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:25f7debc-32cf-55fd-a71d-89a19fe61e75",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "25f7debc-32cf-55fd-a71d-89a19fe61e75",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Tiotrópio"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Tiotrópio</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "2 inalações ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2020-11-01"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:db24eaff-427d-59cb-80db-93133884b3cf",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "db24eaff-427d-59cb-80db-93133884b3cf",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Formoterol + budesonida"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Formoterol + budesonida</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "12/400 mcg 2 vezes ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2020-11-01"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c91102a0-741f-5f4d-9e2c-da96d8041153",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "c91102a0-741f-5f4d-9e2c-da96d8041153",
+        "status": "intended",
+        "medicationCodeableConcept": {
+          "text": "Dipirona (se dor)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Dipirona (se dor)</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "500 mg até 4 vezes ao dia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b6286001-04c4-5dca-9fb0-f71d185fd0a9",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "b6286001-04c4-5dca-9fb0-f71d185fd0a9",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Paracetamol"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Paracetamol</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "750 mg se dor"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:daabd290-cf7a-5587-b189-9ad04717df14",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "daabd290-cf7a-5587-b189-9ad04717df14",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Lactulose"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Lactulose</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "15 mL ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2024-05-05"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5d101f7c-bff9-54e5-947b-fe223f416ba4",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "5d101f7c-bff9-54e5-947b-fe223f416ba4",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Enzalutamida"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Enzalutamida</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "160 mg ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2024-02-01"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f611b930-9ac5-570e-a2d4-2bd79729be6b",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "f611b930-9ac5-570e-a2d4-2bd79729be6b",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Denosumabe"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Denosumabe</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "120 mg a cada 4 semanas"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2024-03-01"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7e280835-d5be-5d12-9035-03b41724306f",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "7e280835-d5be-5d12-9035-03b41724306f",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Leuprorrelina"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Leuprorrelina</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "22,5 mg a cada 3 meses"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2016-09-01"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:180a2c60-b579-5626-880f-ea102fe24fa2",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "180a2c60-b579-5626-880f-ea102fe24fa2",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "text": "Bicalutamida"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Bicalutamida</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "50 mg ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2016-09-01",
+          "end": "2018-02-28"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d33128bd-fead-5f20-9dc7-a014476381b2",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "d33128bd-fead-5f20-9dc7-a014476381b2",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Morfina oral"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Morfina oral</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "10 mg a cada 4 horas se dor intensa"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2025-01-10"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d7948a9f-8680-54b9-8d11-309c936f70b6",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "d7948a9f-8680-54b9-8d11-309c936f70b6",
+        "status": "stopped",
+        "medicationCodeableConcept": {
+          "text": "Dexametasona"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Medicamento: Dexametasona</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "4 mg ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2025-06-01",
+          "end": "2025-06-20"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a7a37255-b6b5-5a2f-94f9-a82fbd201c46",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "a7a37255-b6b5-5a2f-94f9-a82fbd201c46",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Hipertensão arterial sistêmica"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Hipertensão arterial sistêmica</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9b686a68-d5ee-597d-b4b7-f3f26a9e993f",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "9b686a68-d5ee-597d-b4b7-f3f26a9e993f",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Diabetes mellitus tipo 2"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Diabetes mellitus tipo 2</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6f37b5a4-d5db-5536-8fc4-00e74ae15f99",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "6f37b5a4-d5db-5536-8fc4-00e74ae15f99",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Dislipidemia"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Dislipidemia</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fa4eb1e5-2e13-58ef-b76a-e3945a1880bf",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "fa4eb1e5-2e13-58ef-b76a-e3945a1880bf",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Doença renal crônica estágio 3"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Doença renal crônica estágio 3</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a091e3d5-92f2-50a6-a58d-1e1e0b8a743c",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "a091e3d5-92f2-50a6-a58d-1e1e0b8a743c",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Fibrilação atrial permanente"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Fibrilação atrial permanente</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:97efdf33-310f-562a-a44f-5d6e79dc87bc",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "97efdf33-310f-562a-a44f-5d6e79dc87bc",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Osteoartrose de joelhos"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Osteoartrose de joelhos</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8fb47ca9-e216-5305-ab68-9aa3f4423b03",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "8fb47ca9-e216-5305-ab68-9aa3f4423b03",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Osteoporose"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Osteoporose</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6029a022-543c-5f48-892e-ab378d62bd53",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "6029a022-543c-5f48-892e-ab378d62bd53",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Hiperplasia prostática benigna"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Hiperplasia prostática benigna</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2c0f5ed5-50d9-5818-aeba-f6d81bb1d844",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "2c0f5ed5-50d9-5818-aeba-f6d81bb1d844",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "inactive"
+            }
+          ]
+        },
+        "code": {
+          "text": "Catarata bilateral (operada)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Catarata bilateral (operada)</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:94ef733b-c08e-5230-9804-0c37149ef3d0",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "94ef733b-c08e-5230-9804-0c37149ef3d0",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Hipotireoidismo"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Hipotireoidismo</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0ba8be11-8133-59b9-8483-705f037ca1b8",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "0ba8be11-8133-59b9-8483-705f037ca1b8",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Doença pulmonar obstrutiva crônica"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Doença pulmonar obstrutiva crônica</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3d8da062-dd97-5aa6-956b-fdcbfcd6f961",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "3d8da062-dd97-5aa6-956b-fdcbfcd6f961",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Gota"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Gota</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c324368d-1e69-52c0-975e-3f7d07a3b52a",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "c324368d-1e69-52c0-975e-3f7d07a3b52a",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Anemia crônica"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Anemia crônica</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0b5fa8e3-718e-5e74-8ba1-7f9d622ce4b2",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "0b5fa8e3-718e-5e74-8ba1-7f9d622ce4b2",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Doença do refluxo gastroesofágico"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Doença do refluxo gastroesofágico</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:659301eb-3071-53a2-ad78-83a51979ba12",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "659301eb-3071-53a2-ad78-83a51979ba12",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Constipação crônica"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Constipação crônica</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:94217b9d-8058-5448-aa6d-812060a6579f",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "94217b9d-8058-5448-aa6d-812060a6579f",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Perda auditiva neurossensorial bilateral"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Perda auditiva neurossensorial bilateral</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0ae326fc-7af6-5312-a067-f35771165a18",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "0ae326fc-7af6-5312-a067-f35771165a18",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Neuropatia periférica diabética"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Neuropatia periférica diabética</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a26319ce-35ce-5f4d-b229-eaa08d04e391",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "a26319ce-35ce-5f4d-b229-eaa08d04e391",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Risco de queda elevado (histórico de duas quedas nos últimos 12 meses, uma com fratura de punho)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Problema: Risco de queda elevado (histórico de duas quedas nos últimos 12 meses, uma com fratura de punho)</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:38e94589-3057-53de-9c66-84e239eafb49",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "38e94589-3057-53de-9c66-84e239eafb49",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "78873005",
+              "display": "T category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria T (tumor primário)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:84c32e35-ff4f-599d-ac08-c5d7a38f5fe3"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "T2"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria T (tumor primário): T2</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ddeac281-16e5-5587-915f-a15ca8bf49fa",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "ddeac281-16e5-5587-915f-a15ca8bf49fa",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277206009",
+              "display": "N category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria N (linfonodos regionais)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:84c32e35-ff4f-599d-ac08-c5d7a38f5fe3"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "N0"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria N (linfonodos regionais): N0</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:18e3d048-2cea-57cb-8532-ceab16d59c7f",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "18e3d048-2cea-57cb-8532-ceab16d59c7f",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277208005",
+              "display": "M category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria M (metástase à distância)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:84c32e35-ff4f-599d-ac08-c5d7a38f5fe3"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "M0"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria M (metástase à distância): M0</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:84c32e35-ff4f-599d-ac08-c5d7a38f5fe3",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "84c32e35-ff4f-599d-ac08-c5d7a38f5fe3",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "inactive"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "C61"
+            }
+          ],
+          "text": "Neoplasia maligna da próstata"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Diagnóstico: Neoplasia maligna da próstata</p></div>"
+        },
+        "onsetDateTime": "2016-08-12",
+        "abatementDateTime": "2018-05-30",
+        "note": [
+          {
+            "text": "Adenocarcinoma acinar, Gleason 7 (3+4)"
+          }
+        ],
+        "stage": [
+          {
+            "summary": {
+              "text": "II (T2 N0 M0)"
+            },
+            "assessment": [
+              {
+                "reference": "urn:uuid:38e94589-3057-53de-9c66-84e239eafb49"
+              },
+              {
+                "reference": "urn:uuid:ddeac281-16e5-5587-915f-a15ca8bf49fa"
+              },
+              {
+                "reference": "urn:uuid:18e3d048-2cea-57cb-8532-ceab16d59c7f"
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3875d677-d086-5f2f-bac5-b306f5eb8a1c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3875d677-d086-5f2f-bac5-b306f5eb8a1c",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "78873005",
+              "display": "T category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria T (tumor primário)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:437299e7-ac0f-53de-9ff7-d9344947e76b"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "T2"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria T (tumor primário): T2</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a230a898-075b-5929-a77f-2b5e0181b809",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "a230a898-075b-5929-a77f-2b5e0181b809",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277206009",
+              "display": "N category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria N (linfonodos regionais)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:437299e7-ac0f-53de-9ff7-d9344947e76b"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "N1"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria N (linfonodos regionais): N1</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0dafc0d9-c118-5e80-ac69-9e58e9e0f7c8",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0dafc0d9-c118-5e80-ac69-9e58e9e0f7c8",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277208005",
+              "display": "M category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria M (metástase à distância)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:437299e7-ac0f-53de-9ff7-d9344947e76b"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "M1"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria M (metástase à distância): M1</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:437299e7-ac0f-53de-9ff7-d9344947e76b",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "437299e7-ac0f-53de-9ff7-d9344947e76b",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "C79.5"
+            }
+          ],
+          "text": "Neoplasia maligna secundária dos ossos e da medula óssea"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Diagnóstico: Neoplasia maligna secundária dos ossos e da medula óssea</p></div>"
+        },
+        "onsetDateTime": "2024-01-15",
+        "note": [
+          {
+            "text": "Metástases em coluna lombar e bacia, identificadas em cintilografia óssea"
+          }
+        ],
+        "stage": [
+          {
+            "summary": {
+              "text": "IV (T2 N1 M1)"
+            },
+            "assessment": [
+              {
+                "reference": "urn:uuid:3875d677-d086-5f2f-bac5-b306f5eb8a1c"
+              },
+              {
+                "reference": "urn:uuid:a230a898-075b-5929-a77f-2b5e0181b809"
+              },
+              {
+                "reference": "urn:uuid:0dafc0d9-c118-5e80-ac69-9e58e9e0f7c8"
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3d6eb5ec-29ca-5a9a-b6c4-f3be3ab8a42f",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "3d6eb5ec-29ca-5a9a-b6c4-f3be3ab8a42f",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "78873005",
+              "display": "T category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria T (tumor primário)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:a1b725d5-c53a-55fb-bc71-9e2851d48ebb"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "T2"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria T (tumor primário): T2</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f8710b12-2685-51bb-ac91-26345496be10",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "f8710b12-2685-51bb-ac91-26345496be10",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277206009",
+              "display": "N category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria N (linfonodos regionais)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:a1b725d5-c53a-55fb-bc71-9e2851d48ebb"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "N2"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria N (linfonodos regionais): N2</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:af68ef89-ec1c-5cce-81ea-21f40fd50895",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "af68ef89-ec1c-5cce-81ea-21f40fd50895",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277208005",
+              "display": "M category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria M (metástase à distância)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:a1b725d5-c53a-55fb-bc71-9e2851d48ebb"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "M0"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria M (metástase à distância): M0</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a1b725d5-c53a-55fb-bc71-9e2851d48ebb",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "a1b725d5-c53a-55fb-bc71-9e2851d48ebb",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "C34.1"
+            }
+          ],
+          "text": "Neoplasia maligna do lobo superior, brônquio ou pulmão"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Diagnóstico: Neoplasia maligna do lobo superior, brônquio ou pulmão</p></div>"
+        },
+        "onsetDateTime": "2022-09-20",
+        "note": [
+          {
+            "text": "Carcinoma de células escamosas; tabagismo prévio de 40 anos-maço"
+          }
+        ],
+        "stage": [
+          {
+            "summary": {
+              "text": "IIIA (T2 N2 M0)"
+            },
+            "assessment": [
+              {
+                "reference": "urn:uuid:3d6eb5ec-29ca-5a9a-b6c4-f3be3ab8a42f"
+              },
+              {
+                "reference": "urn:uuid:f8710b12-2685-51bb-ac91-26345496be10"
+              },
+              {
+                "reference": "urn:uuid:af68ef89-ec1c-5cce-81ea-21f40fd50895"
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:eb896e78-d5ec-50f4-99c1-338eb4011bba",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "eb896e78-d5ec-50f4-99c1-338eb4011bba",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "78873005",
+              "display": "T category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria T (tumor primário)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:94bb0dd2-7611-540b-974b-960390acdb7b"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "T1"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria T (tumor primário): T1</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:23f064f9-82d1-5acb-80ad-10eb6a823771",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "23f064f9-82d1-5acb-80ad-10eb6a823771",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277206009",
+              "display": "N category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria N (linfonodos regionais)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:94bb0dd2-7611-540b-974b-960390acdb7b"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "N0"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria N (linfonodos regionais): N0</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d3381d02-ca7e-5c36-aed5-2e63681cb940",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d3381d02-ca7e-5c36-aed5-2e63681cb940",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277208005",
+              "display": "M category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria M (metástase à distância)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:94bb0dd2-7611-540b-974b-960390acdb7b"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "M0"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Estadiamento TNM: categoria M (metástase à distância): M0</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:94bb0dd2-7611-540b-974b-960390acdb7b",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "94bb0dd2-7611-540b-974b-960390acdb7b",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "resolved"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "C20"
+            }
+          ],
+          "text": "Neoplasia maligna do reto"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Diagnóstico: Neoplasia maligna do reto</p></div>"
+        },
+        "onsetDateTime": "2019-03-04",
+        "abatementDateTime": "2020-02-18",
+        "note": [
+          {
+            "text": "Adenocarcinoma; ressecção completa"
+          }
+        ],
+        "stage": [
+          {
+            "summary": {
+              "text": "I (T1 N0 M0)"
+            },
+            "assessment": [
+              {
+                "reference": "urn:uuid:eb896e78-d5ec-50f4-99c1-338eb4011bba"
+              },
+              {
+                "reference": "urn:uuid:23f064f9-82d1-5acb-80ad-10eb6a823771"
+              },
+              {
+                "reference": "urn:uuid:d3381d02-ca7e-5c36-aed5-2e63681cb940"
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d882ec22-57a1-5655-90db-52a932dffd8d",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "d882ec22-57a1-5655-90db-52a932dffd8d",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "I50.0"
+            }
+          ],
+          "text": "Insuficiência cardíaca congestiva"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Diagnóstico: Insuficiência cardíaca congestiva</p></div>"
+        },
+        "onsetDateTime": "2021-02-18",
+        "note": [
+          {
+            "text": "Fração de ejeção de 38% em ecocardiograma de 2025"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:59d98365-7d39-5afa-b2bc-acd54f476455",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "59d98365-7d39-5afa-b2bc-acd54f476455",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "N18.3"
+            }
+          ],
+          "text": "Doença renal crônica, estágio 3"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Diagnóstico: Doença renal crônica, estágio 3</p></div>"
+        },
+        "onsetDateTime": "2020-07-07",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:78cd91d7-8b8e-5a21-96cf-8d3d4276a927",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "78cd91d7-8b8e-5a21-96cf-8d3d4276a927",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "C44.3"
+            }
+          ],
+          "text": "Neoplasia maligna da pele de outras partes e de partes não especificadas da face"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Diagnóstico: Neoplasia maligna da pele de outras partes e de partes não especificadas da face</p></div>"
+        },
+        "note": [
+          {
+            "text": "Carcinoma basocelular em região nasal; data de início não registrada"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:413deb0c-7781-573b-8061-659492f186ad",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "413deb0c-7781-573b-8061-659492f186ad",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Prostatectomia radical retropúbica"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Prostatectomia radical retropúbica</p></div>"
+        },
+        "performedDateTime": "2016-09-20",
+        "note": [
+          {
+            "text": "Local: Hospital Santa Cruz"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:df8f7eb9-4e99-5ab2-8ea6-4533fbc47236",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "df8f7eb9-4e99-5ab2-8ea6-4533fbc47236",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Colectomia com anastomose"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Colectomia com anastomose</p></div>"
+        },
+        "performedDateTime": "2019-04-10",
+        "note": [
+          {
+            "text": "Local: Hospital Ana Nery"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:084138bd-081f-5ec9-b71b-ed21e3ab1d85",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "084138bd-081f-5ec9-b71b-ed21e3ab1d85",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Facectomia com implante de lente (olho direito)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Facectomia com implante de lente (olho direito)</p></div>"
+        },
+        "performedDateTime": "2018-03-05",
+        "note": [
+          {
+            "text": "Local: Clínica de Olhos"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c438f796-21b5-5941-8420-9f3aef0d1178",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "c438f796-21b5-5941-8420-9f3aef0d1178",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Facectomia com implante de lente (olho esquerdo)"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Facectomia com implante de lente (olho esquerdo)</p></div>"
+        },
+        "performedDateTime": "2018-04-16",
+        "note": [
+          {
+            "text": "Local: Clínica de Olhos"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1b286dd6-5c26-50da-b923-9ebfdc8296c0",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "1b286dd6-5c26-50da-b923-9ebfdc8296c0",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Artroplastia total de joelho direito"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Artroplastia total de joelho direito</p></div>"
+        },
+        "performedDateTime": "2020-10-22",
+        "note": [
+          {
+            "text": "Local: Hospital Santa Cruz; internação de 4 dias"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:79e474b1-c076-58e2-9afc-77e08c4f1349",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "79e474b1-c076-58e2-9afc-77e08c4f1349",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Colocação de marca-passo definitivo"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Colocação de marca-passo definitivo</p></div>"
+        },
+        "performedDateTime": "2022-03-02",
+        "note": [
+          {
+            "text": "Local: Hospital Santa Cruz"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2bcc1b11-ce55-56d2-a3ca-2866be77fe28",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "2bcc1b11-ce55-56d2-a3ca-2866be77fe28",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Ressecção de carcinoma basocelular nasal"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Ressecção de carcinoma basocelular nasal</p></div>"
+        },
+        "performedDateTime": "2023-06-14",
+        "note": [
+          {
+            "text": "Local: Ambulatório de Dermatologia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:247c2ab8-3293-5e59-ab7f-997930fef59b",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "247c2ab8-3293-5e59-ab7f-997930fef59b",
+        "status": "not-done",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Vertebroplastia lombar"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Vertebroplastia lombar</p></div>"
+        },
+        "performedDateTime": "2024-05-20",
+        "note": [
+          {
+            "text": "Cancelada por condição clínica"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c601b8aa-9682-551d-913f-dd026afade00",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "c601b8aa-9682-551d-913f-dd026afade00",
+        "status": "preparation",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Lobectomia superior direita"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Lobectomia superior direita</p></div>"
+        },
+        "performedDateTime": "2026-12-10",
+        "note": [
+          {
+            "text": "Local: Hospital Santa Cruz; avaliação pré-operatória em andamento"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0dbea00e-d9a4-5e8c-aa30-e1e4061f88be",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "0dbea00e-d9a4-5e8c-aa30-e1e4061f88be",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "367336001",
+              "display": "Chemotherapy (procedure)"
+            }
+          ],
+          "text": "Capecitabina adjuvante"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Quimioterapia): Capecitabina adjuvante</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2019-06-01",
+          "end": "2019-12-01"
+        },
+        "note": [
+          {
+            "text": "Tipo: Adjuvante; Ciclos: 8; Local: Ambulatório de Oncologia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3ba03d4e-05e1-5bc9-b080-1218d61da31c",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "3ba03d4e-05e1-5bc9-b080-1218d61da31c",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "367336001",
+              "display": "Chemotherapy (procedure)"
+            }
+          ],
+          "text": "Carboplatina + paclitaxel"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Quimioterapia): Carboplatina + paclitaxel</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2022-11-01",
+          "end": "2023-02-28"
+        },
+        "note": [
+          {
+            "text": "Tipo: Neoadjuvante; Ciclos: 4; Local: Ambulatório de Oncologia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:698fb545-cde0-53fb-a0fe-215d7748a6f3",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "698fb545-cde0-53fb-a0fe-215d7748a6f3",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "367336001",
+              "display": "Chemotherapy (procedure)"
+            }
+          ],
+          "text": "Docetaxel"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Quimioterapia): Docetaxel</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2024-04-02",
+          "end": "2024-09-17"
+        },
+        "note": [
+          {
+            "text": "Tipo: Paliativo; Ciclos: 6; Local: Ambulatório de Oncologia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1ab4986a-4767-5c9c-b398-7f16d040af10",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "1ab4986a-4767-5c9c-b398-7f16d040af10",
+        "status": "in-progress",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "367336001",
+              "display": "Chemotherapy (procedure)"
+            }
+          ],
+          "text": "Cabazitaxel"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Quimioterapia): Cabazitaxel</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2025-10-06"
+        },
+        "note": [
+          {
+            "text": "Tipo: Paliativo; Ciclos: 3 de 6; Local: Centro de Infusão"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1175988e-bc1f-5b10-b394-6c27de12d8e0",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "1175988e-bc1f-5b10-b394-6c27de12d8e0",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "76334006",
+              "display": "Immunotherapy (procedure)"
+            }
+          ],
+          "text": "Pembrolizumabe 200 mg a cada 3 semanas"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Imunoterapia): Pembrolizumabe 200 mg a cada 3 semanas</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2023-03-20",
+          "end": "2024-03-12"
+        },
+        "note": [
+          {
+            "text": "Tipo: Adjuvante; Local: Centro de Infusão"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9fdb4c7f-399d-55af-a706-3a2d9f3942aa",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "9fdb4c7f-399d-55af-a706-3a2d9f3942aa",
+        "status": "stopped",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "76334006",
+              "display": "Immunotherapy (procedure)"
+            }
+          ],
+          "text": "Nivolumabe 240 mg a cada 2 semanas"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Imunoterapia): Nivolumabe 240 mg a cada 2 semanas</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2024-10-01",
+          "end": "2025-02-10"
+        },
+        "note": [
+          {
+            "text": "Tipo: Paliativo; Interrompido por toxicidade"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:30843aa3-2bac-5e83-ba4e-8a80f076a3b9",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "30843aa3-2bac-5e83-ba4e-8a80f076a3b9",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "33195004",
+              "display": "Radiation therapy (procedure)"
+            }
+          ],
+          "text": "Radioterapia adjuvante de leito prostático, 66 Gy em 33 frações"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Radioterapia): Radioterapia adjuvante de leito prostático, 66 Gy em 33 frações</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2017-01-09",
+          "end": "2017-03-02"
+        },
+        "note": [
+          {
+            "text": "Local: Serviço de Radioterapia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:09b7c61a-6ded-504d-a313-24c464a3cccd",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "09b7c61a-6ded-504d-a313-24c464a3cccd",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "33195004",
+              "display": "Radiation therapy (procedure)"
+            }
+          ],
+          "text": "Radioterapia torácica, 60 Gy em 30 frações"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Radioterapia): Radioterapia torácica, 60 Gy em 30 frações</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2022-12-05",
+          "end": "2023-01-20"
+        },
+        "note": [
+          {
+            "text": "Local: Serviço de Radioterapia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:24b6b2c8-74f3-5246-94fb-948527e5f5ee",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "24b6b2c8-74f3-5246-94fb-948527e5f5ee",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "33195004",
+              "display": "Radiation therapy (procedure)"
+            }
+          ],
+          "text": "Radioterapia paliativa de coluna lombar, 30 Gy em 10 frações"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Radioterapia): Radioterapia paliativa de coluna lombar, 30 Gy em 10 frações</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2024-02-12",
+          "end": "2024-02-26"
+        },
+        "note": [
+          {
+            "text": "Local: Serviço de Radioterapia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0a00d6e5-8938-59e0-b7b0-a531a9c75f3c",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "0a00d6e5-8938-59e0-b7b0-a531a9c75f3c",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "33195004",
+              "display": "Radiation therapy (procedure)"
+            }
+          ],
+          "text": "Radioterapia estereotáxica de bacia"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Radioterapia): Radioterapia estereotáxica de bacia</p></div>"
+        },
+        "performedDateTime": "2025-05-05",
+        "note": [
+          {
+            "text": "Sessão única de 18 Gy; Local: Serviço de Radioterapia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:362a147d-819f-57dd-8466-8083e3b8cdff",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "362a147d-819f-57dd-8466-8083e3b8cdff",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "169413002",
+              "display": "Hormone therapy (procedure)"
+            }
+          ],
+          "text": "Bloqueio androgênico com leuprorrelina"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Hormonioterapia): Bloqueio androgênico com leuprorrelina</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2016-09-01",
+          "end": "2018-02-28"
+        },
+        "note": [
+          {
+            "text": "Tipo: Adjuvante"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f9810e9c-a241-52fc-bfc7-b2e629969919",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "f9810e9c-a241-52fc-bfc7-b2e629969919",
+        "status": "in-progress",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "169413002",
+              "display": "Hormone therapy (procedure)"
+            }
+          ],
+          "text": "Bloqueio androgênico com leuprorrelina"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Hormonioterapia): Bloqueio androgênico com leuprorrelina</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2024-01-20"
+        },
+        "note": [
+          {
+            "text": "Tipo: Paliativo; aplicação a cada 3 meses"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d8ef71ea-9f2b-501f-a448-d909888fa2bb",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "d8ef71ea-9f2b-501f-a448-d909888fa2bb",
+        "status": "in-progress",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "169413002",
+              "display": "Hormone therapy (procedure)"
+            }
+          ],
+          "text": "Enzalutamida 160 mg ao dia"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Hormonioterapia): Enzalutamida 160 mg ao dia</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2024-02-01"
+        },
+        "note": [
+          {
+            "text": "Tipo: Paliativo"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bf9f9cde-82c2-52fc-8a76-a66ace286662",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "bf9f9cde-82c2-52fc-8a76-a66ace286662",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Colonoscopia de seguimento"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Exame): Colonoscopia de seguimento</p></div>"
+        },
+        "performedDateTime": "2020-08-12",
+        "note": [
+          {
+            "text": "Local: Clínica de Endoscopia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a8c68c1a-ddd9-5a11-adac-9c9c8834c474",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "a8c68c1a-ddd9-5a11-adac-9c9c8834c474",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Colonoscopia de seguimento"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Exame): Colonoscopia de seguimento</p></div>"
+        },
+        "performedDateTime": "2022-08-18",
+        "note": [
+          {
+            "text": "Local: Clínica de Endoscopia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e3b53311-a3f9-5314-8571-f72569ffb9a8",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "e3b53311-a3f9-5314-8571-f72569ffb9a8",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Colonoscopia de seguimento"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Exame): Colonoscopia de seguimento</p></div>"
+        },
+        "performedDateTime": "2024-08-20",
+        "note": [
+          {
+            "text": "Local: Clínica de Endoscopia; pólipo pequeno removido"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5156eee5-cc89-5171-bf31-5c2ed4fca78f",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "5156eee5-cc89-5171-bf31-5c2ed4fca78f",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Cintilografia óssea"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Exame): Cintilografia óssea</p></div>"
+        },
+        "performedDateTime": "2024-01-10",
+        "note": [
+          {
+            "text": "Local: Medicina Nuclear"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f5e28a3d-f5d0-5281-b398-f606a8340c76",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "f5e28a3d-f5d0-5281-b398-f606a8340c76",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Tomografia de tórax"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Exame): Tomografia de tórax</p></div>"
+        },
+        "performedDateTime": "2025-03-03",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4ee97f5b-1e30-5911-93f4-6c608c7313a9",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "4ee97f5b-1e30-5911-93f4-6c608c7313a9",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Tomografia de tórax"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Exame): Tomografia de tórax</p></div>"
+        },
+        "performedDateTime": "2025-09-15",
+        "note": [
+          {
+            "text": "Progressão de lesão em coluna"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b2575a29-62f8-5767-82e8-522fcd17a1af",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "b2575a29-62f8-5767-82e8-522fcd17a1af",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Ecocardiograma transtorácico"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Exame): Ecocardiograma transtorácico</p></div>"
+        },
+        "performedDateTime": "2025-04-22",
+        "note": [
+          {
+            "text": "Fração de ejeção de 38%"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:794e711f-8742-5534-991b-258ae2c94386",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "794e711f-8742-5534-991b-258ae2c94386",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73761001",
+              "display": "Colonoscopy"
+            }
+          ],
+          "text": "Densitometria óssea"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Exame): Densitometria óssea</p></div>"
+        },
+        "performedDateTime": "2019-09-01",
+        "note": [
+          {
+            "text": "Osteoporose em fêmur"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5d6c9f76-1450-57f8-9108-58de55a08762",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "5d6c9f76-1450-57f8-9108-58de55a08762",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "91251008",
+              "display": "Physical therapy procedure"
+            }
+          ],
+          "text": "Reabilitação pós-artroplastia de joelho"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Fisioterapia): Reabilitação pós-artroplastia de joelho</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2020-11-02",
+          "end": "2021-02-12"
+        },
+        "note": [
+          {
+            "text": "Local: Clínica de Fisioterapia; 36 sessões"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:58606d1f-b1f9-579e-9b65-ab06b170f258",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "58606d1f-b1f9-579e-9b65-ab06b170f258",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "91251008",
+              "display": "Physical therapy procedure"
+            }
+          ],
+          "text": "Treino de equilíbrio e prevenção de quedas"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Fisioterapia): Treino de equilíbrio e prevenção de quedas</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2023-09-04",
+          "end": "2023-12-18"
+        },
+        "note": [
+          {
+            "text": "Local: Clínica de Fisioterapia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:56226032-a31c-59b5-82db-4ec3d2258b36",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "56226032-a31c-59b5-82db-4ec3d2258b36",
+        "status": "in-progress",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "91251008",
+              "display": "Physical therapy procedure"
+            }
+          ],
+          "text": "Fisioterapia respiratória"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Fisioterapia): Fisioterapia respiratória</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2025-08-04"
+        },
+        "note": [
+          {
+            "text": "Duas sessões por semana"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:968876f1-e3e7-5ed1-b3d6-68d764315a07",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "968876f1-e3e7-5ed1-b3d6-68d764315a07",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "91251008",
+              "display": "Physical therapy procedure"
+            }
+          ],
+          "text": "Reabilitação de punho após fratura"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Fisioterapia): Reabilitação de punho após fratura</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2024-07-08",
+          "end": "2024-08-30"
+        },
+        "note": [
+          {
+            "text": "Local: Clínica de Fisioterapia"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:05c96da0-8495-5510-acc8-06665e8220a2",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "05c96da0-8495-5510-acc8-06665e8220a2",
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Biópsia de lesão pulmonar guiada por tomografia"
+        },
+        "subject": {
+          "reference": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Procedimento (Cirurgia): Biópsia de lesão pulmonar guiada por tomografia</p></div>"
+        },
+        "performedDateTime": "2022-09-12",
+        "note": [
+          {
+            "text": "Local: Hospital Santa Cruz"
+          }
+        ],
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "14a8f4ec-7acc-5a4c-a11c-0f6a17a5119c",
+        "identifier": [
+          {
+            "use": "official",
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "TAX"
+                }
+              ]
+            },
+            "system": "https://saude.gov.br/fhir/sid/cpf",
+            "value": "00000000272"
+          },
+          {
+            "system": "https://clickpalm-fhir.test:8443/identifiers/pessoa-fisica",
+            "value": "80"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "Antônio Carlos Ferreira Lima",
+            "family": "Lima",
+            "given": [
+              "Antônio",
+              "Carlos",
+              "Ferreira"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1946-05-17",
+        "telecom": [
+          {
+            "system": "email",
+            "use": "home",
+            "value": "paciente.sintetico.80@teste.local"
+          }
+        ],
+        "address": [
+          {
+            "use": "home",
+            "country": "BR",
+            "line": [
+              "Rua Marechal Floriano, 250"
+            ],
+            "city": "Santa Cruz do Sul",
+            "state": "RS",
+            "postalCode": "96810-000"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>Paciente sintético</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips|2.0.1"
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e2915437-9fe0-53d6-ba62-12a2213b1f14",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "e2915437-9fe0-53d6-ba62-12a2213b1f14",
+        "name": "ClickPalm",
+        "address": [
+          {
+            "country": "BR"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\"><p>ClickPalm</p></div>"
+        },
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Organization-uv-ips|2.0.1"
+          ]
+        }
+      }
+    }
+  ]
+}
