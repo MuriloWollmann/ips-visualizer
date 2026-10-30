@@ -1,0 +1,717 @@
+{
+    "resourceType": "Bundle",
+    "id": "ips-clickpalm-1",
+    "meta": {
+        "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips"
+        ]
+    },
+    "identifier": {
+        "system": "urn:ietf:rfc:3986",
+        "value": "urn:uuid:b0d74cc1-bf4b-4f89-931f-3ff8cf01df5f"
+    },
+    "type": "document",
+    "timestamp": "2026-06-21T16:03:01.819-03:00",
+    "entry": [
+        {
+            "fullUrl": "urn:uuid:663a1ad7-3c99-4cca-b027-cfb4a5e424cc",
+            "resource": {
+                "resourceType": "Composition",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Composition-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary — ClickPalm</div>"
+                },
+                "status": "final",
+                "type": {
+                    "coding": [
+                        {
+                            "system": "http://loinc.org",
+                            "code": "60591-5",
+                            "display": "Patient summary Document"
+                        }
+                    ]
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "date": "2026-06-21T16:03:01-03:00",
+                "author": [
+                    {
+                        "reference": "urn:uuid:134d1d08-640c-4d87-a62e-cddcc8735095"
+                    }
+                ],
+                "title": "International Patient Summary — ClickPalm",
+                "section": [
+                    {
+                        "title": "Allergies and Intolerances",
+                        "code": {
+                            "coding": [
+                                {
+                                    "system": "http://loinc.org",
+                                    "code": "48765-2"
+                                }
+                            ]
+                        },
+                        "text": {
+                            "status": "generated",
+                            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Allergies and Intolerances</div>"
+                        },
+                        "entry": [
+                            {
+                                "reference": "urn:uuid:c6a4d531-f27f-4529-b8a4-b984f0ba5d04"
+                            },
+                            {
+                                "reference": "urn:uuid:27572c90-5729-4b10-8238-42140b2d4933"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Medication Summary",
+                        "code": {
+                            "coding": [
+                                {
+                                    "system": "http://loinc.org",
+                                    "code": "10160-0"
+                                }
+                            ]
+                        },
+                        "text": {
+                            "status": "generated",
+                            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Medication Summary</div>"
+                        },
+                        "entry": [
+                            {
+                                "reference": "urn:uuid:fe28e99d-8d00-4828-a6ae-60d138c65545"
+                            },
+                            {
+                                "reference": "urn:uuid:deab1869-d789-4d48-a1d3-1399f3dbdddc"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Problem List",
+                        "code": {
+                            "coding": [
+                                {
+                                    "system": "http://loinc.org",
+                                    "code": "11450-4"
+                                }
+                            ]
+                        },
+                        "text": {
+                            "status": "generated",
+                            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Problem List</div>"
+                        },
+                        "entry": [
+                            {
+                                "reference": "urn:uuid:5abba940-527a-467b-94f9-ae86523140a0"
+                            },
+                            {
+                                "reference": "urn:uuid:e1f51e9a-f64e-4870-9c53-1f708f560ae3"
+                            },
+                            {
+                                "reference": "urn:uuid:06c4345d-e38a-4294-ab6d-7d5c878c988a"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "History of Procedures",
+                        "code": {
+                            "coding": [
+                                {
+                                    "system": "http://loinc.org",
+                                    "code": "47519-4"
+                                }
+                            ]
+                        },
+                        "text": {
+                            "status": "generated",
+                            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">History of Procedures</div>"
+                        },
+                        "entry": [
+                            {
+                                "reference": "urn:uuid:22c3411d-0abb-4693-86ca-18fb7425b9aa"
+                            },
+                            {
+                                "reference": "urn:uuid:881952d7-03d2-4c80-b6ca-e68a4258e644"
+                            },
+                            {
+                                "reference": "urn:uuid:bef50daf-25b8-4156-acc0-46e0e250d48e"
+                            }
+                        ]
+                    },
+                    {
+                        "title": "Vital Signs",
+                        "code": {
+                            "coding": [
+                                {
+                                    "system": "http://loinc.org",
+                                    "code": "8716-3"
+                                }
+                            ]
+                        },
+                        "text": {
+                            "status": "generated",
+                            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Vital Signs</div>"
+                        },
+                        "entry": [
+                            {
+                                "reference": "urn:uuid:ea5f77a4-3686-4b92-b2b8-5136984e7b71"
+                            },
+                            {
+                                "reference": "urn:uuid:f077f886-5d98-427a-a9ad-ed56efe2b3ee"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345",
+            "resource": {
+                "resourceType": "Patient",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient: Maria Silva Santos</div>"
+                },
+                "identifier": [
+                    {
+                        "system": "urn:oid:2.16.840.1.113883.13.236",
+                        "value": "123.456.789-00"
+                    }
+                ],
+                "name": [
+                    {
+                        "text": "Maria Silva Santos",
+                        "family": "Silva Santos",
+                        "given": [
+                            "Maria"
+                        ]
+                    }
+                ],
+                "telecom": [
+                    {
+                        "system": "email",
+                        "value": "maria.silva@email.com"
+                    }
+                ],
+                "gender": "female",
+                "birthDate": "1975-06-15",
+                "address": [
+                    {
+                        "line": [
+                            "Rua Independência, 1000"
+                        ],
+                        "city": "Santa Cruz do Sul",
+                        "state": "RS",
+                        "postalCode": "96815-000",
+                        "country": "BR"
+                    }
+                ]
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:134d1d08-640c-4d87-a62e-cddcc8735095",
+            "resource": {
+                "resourceType": "Organization",
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Organization: ClickPalm</div>"
+                },
+                "name": "ClickPalm"
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:c6a4d531-f27f-4529-b8a4-b984f0ba5d04",
+            "resource": {
+                "resourceType": "AllergyIntolerance",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Allergy: Penicilina</div>"
+                },
+                "clinicalStatus": {
+                    "coding": [
+                        {
+                            "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                            "code": "active"
+                        }
+                    ]
+                },
+                "verificationStatus": {
+                    "coding": [
+                        {
+                            "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                            "code": "confirmed"
+                        }
+                    ]
+                },
+                "code": {
+                    "text": "Penicilina"
+                },
+                "patient": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "onsetDateTime": "2010-03-15"
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:27572c90-5729-4b10-8238-42140b2d4933",
+            "resource": {
+                "resourceType": "AllergyIntolerance",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Allergy: Dipirona</div>"
+                },
+                "clinicalStatus": {
+                    "coding": [
+                        {
+                            "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                            "code": "active"
+                        }
+                    ]
+                },
+                "verificationStatus": {
+                    "coding": [
+                        {
+                            "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                            "code": "confirmed"
+                        }
+                    ]
+                },
+                "code": {
+                    "text": "Dipirona"
+                },
+                "patient": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "onsetDateTime": "2018-07-20"
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:fe28e99d-8d00-4828-a6ae-60d138c65545",
+            "resource": {
+                "resourceType": "MedicationStatement",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Medication: Tamoxifeno</div>"
+                },
+                "status": "active",
+                "medicationCodeableConcept": {
+                    "text": "Tamoxifeno"
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "effectivePeriod": {
+                    "start": "2023-01-10"
+                },
+                "dosage": [
+                    {
+                        "text": "20 mg — Uma vez ao dia pela manhã"
+                    }
+                ]
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:deab1869-d789-4d48-a1d3-1399f3dbdddc",
+            "resource": {
+                "resourceType": "MedicationStatement",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Medication: Anastrozol</div>"
+                },
+                "status": "active",
+                "medicationCodeableConcept": {
+                    "text": "Anastrozol"
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "effectivePeriod": {
+                    "start": "2024-06-01"
+                },
+                "dosage": [
+                    {
+                        "text": "1 mg — Uma vez ao dia"
+                    }
+                ]
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:5abba940-527a-467b-94f9-ae86523140a0",
+            "resource": {
+                "resourceType": "Condition",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Condition: Hipertensão arterial sistêmica</div>"
+                },
+                "clinicalStatus": {
+                    "coding": [
+                        {
+                            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                            "code": "active"
+                        }
+                    ]
+                },
+                "category": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                                "code": "problem-list-item"
+                            }
+                        ]
+                    }
+                ],
+                "code": {
+                    "text": "Hipertensão arterial sistêmica"
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                }
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:e1f51e9a-f64e-4870-9c53-1f708f560ae3",
+            "resource": {
+                "resourceType": "Condition",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Condition: Diabetes mellitus tipo 2</div>"
+                },
+                "clinicalStatus": {
+                    "coding": [
+                        {
+                            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                            "code": "active"
+                        }
+                    ]
+                },
+                "category": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                                "code": "problem-list-item"
+                            }
+                        ]
+                    }
+                ],
+                "code": {
+                    "text": "Diabetes mellitus tipo 2"
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                }
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:06c4345d-e38a-4294-ab6d-7d5c878c988a",
+            "resource": {
+                "resourceType": "Condition",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Diagnosis: C50.1 Neoplasia maligna da porção central da mama</div>"
+                },
+                "clinicalStatus": {
+                    "coding": [
+                        {
+                            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+                            "code": "active"
+                        }
+                    ]
+                },
+                "category": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                                "code": "problem-list-item"
+                            }
+                        ]
+                    }
+                ],
+                "code": {
+                    "coding": [
+                        {
+                            "system": "http://hl7.org/fhir/sid/icd-10",
+                            "code": "C50.1"
+                        }
+                    ],
+                    "text": "Neoplasia maligna da porção central da mama"
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "onsetDateTime": "2024-03-15",
+                "stage": [
+                    {
+                        "summary": {
+                            "text": "T2N0M0 — Estágio IIA"
+                        }
+                    }
+                ],
+                "note": [
+                    {
+                        "text": "Diagnóstico confirmado por biópsia. Sem comprometimento linfonodal."
+                    }
+                ]
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:22c3411d-0abb-4693-86ca-18fb7425b9aa",
+            "resource": {
+                "resourceType": "Procedure",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Procedure: CIRURGIA</div>"
+                },
+                "status": "completed",
+                "code": {
+                    "coding": [
+                        {
+                            "system": "http://snomed.info/sct",
+                            "code": "387713003",
+                            "display": "Surgical procedure (procedure)"
+                        }
+                    ],
+                    "text": "Mastectomia parcial com biópsia de linfonodo sentinela"
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "performedDateTime": "2024-04-10",
+                "note": [
+                    {
+                        "text": "Local: Mama esquerda"
+                    }
+                ]
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:881952d7-03d2-4c80-b6ca-e68a4258e644",
+            "resource": {
+                "resourceType": "Procedure",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Procedure: QUIMIOTERAPIA</div>"
+                },
+                "status": "completed",
+                "code": {
+                    "coding": [
+                        {
+                            "system": "http://snomed.info/sct",
+                            "code": "367336001",
+                            "display": "Chemotherapy (procedure)"
+                        }
+                    ],
+                    "text": "Quimioterapia — AC-T (doxorrubicina/ciclofosfamida + docetaxel)"
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "performedDateTime": "2024-05-01",
+                "note": [
+                    {
+                        "text": "Ciclos: 8 | Local: Ambulatório de oncologia"
+                    }
+                ]
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:bef50daf-25b8-4156-acc0-46e0e250d48e",
+            "resource": {
+                "resourceType": "Procedure",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Procedure: HORMONIOTERAPIA</div>"
+                },
+                "status": "completed",
+                "code": {
+                    "coding": [
+                        {
+                            "system": "http://snomed.info/sct",
+                            "code": "169413002",
+                            "display": "Hormone therapy (procedure)"
+                        }
+                    ],
+                    "text": "Hormonioterapia — Tamoxifeno 20 mg/dia"
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "performedPeriod": {
+                    "start": "2024-09-01",
+                    "end": "2029-09-01"
+                },
+                "note": [
+                    {
+                        "text": "Tamoxifeno por 5 anos — receptor estrogênio positivo"
+                    }
+                ]
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:ea5f77a4-3686-4b92-b2b8-5136984e7b71",
+            "resource": {
+                "resourceType": "Observation",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-vitalsigns-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Body weight: 65.5 kg</div>"
+                },
+                "status": "final",
+                "category": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                                "code": "vital-signs",
+                                "display": "Vital Signs"
+                            }
+                        ]
+                    }
+                ],
+                "code": {
+                    "coding": [
+                        {
+                            "system": "http://loinc.org",
+                            "code": "29463-7",
+                            "display": "Body weight"
+                        }
+                    ]
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "effectiveDateTime": "2026-06-21T16:03:01-03:00",
+                "performer": [
+                    {
+                        "reference": "urn:uuid:134d1d08-640c-4d87-a62e-cddcc8735095"
+                    }
+                ],
+                "valueQuantity": {
+                    "value": 65.5,
+                    "unit": "kg",
+                    "system": "http://unitsofmeasure.org",
+                    "code": "kg"
+                }
+            }
+        },
+        {
+            "fullUrl": "urn:uuid:f077f886-5d98-427a-a9ad-ed56efe2b3ee",
+            "resource": {
+                "resourceType": "Observation",
+                "meta": {
+                    "profile": [
+                        "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-vitalsigns-uv-ips"
+                    ]
+                },
+                "text": {
+                    "status": "generated",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Body height: 165.0 cm</div>"
+                },
+                "status": "final",
+                "category": [
+                    {
+                        "coding": [
+                            {
+                                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                                "code": "vital-signs",
+                                "display": "Vital Signs"
+                            }
+                        ]
+                    }
+                ],
+                "code": {
+                    "coding": [
+                        {
+                            "system": "http://loinc.org",
+                            "code": "8302-2",
+                            "display": "Body height"
+                        }
+                    ]
+                },
+                "subject": {
+                    "reference": "urn:uuid:ebd1558a-f674-43e4-99e2-214e5b3eb345"
+                },
+                "effectiveDateTime": "2026-06-21T16:03:01-03:00",
+                "performer": [
+                    {
+                        "reference": "urn:uuid:134d1d08-640c-4d87-a62e-cddcc8735095"
+                    }
+                ],
+                "valueQuantity": {
+                    "value": 165.0,
+                    "unit": "cm",
+                    "system": "http://unitsofmeasure.org",
+                    "code": "cm"
+                }
+            }
+        }
+    ]
+}

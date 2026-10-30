@@ -1,0 +1,548 @@
+{
+  "resourceType": "Bundle",
+  "id": "abbe9a35-01cd-5fa7-b49c-eb7444a9a5ad",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips|2.0.1"
+    ]
+  },
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:abbe9a35-01cd-5fa7-b49c-eb7444a9a5ad"
+  },
+  "type": "document",
+  "timestamp": "2026-10-30T14:00:00+00:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:938d0045-cf16-504b-be9b-84076eab3d42",
+      "resource": {
+        "resourceType": "Composition",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Composition-uv-ips|2.0.1"
+          ]
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60591-5",
+              "display": "Patient summary Document"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "date": "2026-10-30T14:00:00+00:00",
+        "author": [
+          {
+            "reference": "urn:uuid:afb97c73-e005-5559-b565-2666019193d2"
+          }
+        ],
+        "title": "Resumo Internacional do Paciente",
+        "custodian": {
+          "reference": "urn:uuid:afb97c73-e005-5559-b565-2666019193d2"
+        },
+        "section": [
+          {
+            "title": "Resultados de Diagnósticos",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11450-4"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Resultados de Diagnósticos</p></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:9e448916-b41e-58ab-aea1-5accf5bafcde"
+              },
+              {
+                "reference": "urn:uuid:1082ecfc-d259-5249-9656-12759176b6fd"
+              }
+            ]
+          },
+          {
+            "title": "Medicamentos",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "10160-0"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Medicamentos</p></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:374acccf-dd8e-501f-892c-e006ef049796"
+              },
+              {
+                "reference": "urn:uuid:36a50f14-01c0-5060-a252-b1b7343ec406"
+              },
+              {
+                "reference": "urn:uuid:6eac2d80-ee6e-54e6-992d-f429ba2ef7c8"
+              },
+              {
+                "reference": "urn:uuid:814ce36c-dbe8-58c1-9211-ca337b470c1d"
+              }
+            ]
+          },
+          {
+            "title": "Procedimentos",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "47519-4"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Procedimentos</p></div>"
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:aaf9ae95-fcdb-5051-be05-df8f5c7d22ab"
+              },
+              {
+                "reference": "urn:uuid:eb5c7efb-f382-5dd0-a762-19d3cc9ffcdb"
+              },
+              {
+                "reference": "urn:uuid:3b5f09fd-8ef9-521b-9652-2275db681cd3"
+              },
+              {
+                "reference": "urn:uuid:45fcbce3-215f-513c-a139-ff17e9849cf5"
+              }
+            ]
+          }
+        ],
+        "language": "pt-BR",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Resumo Internacional do Paciente</p></div>"
+        },
+        "id": "938d0045-cf16-504b-be9b-84076eab3d42"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips|2.0.1"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://clickpalm-fhir.test:8443/identifiers/pessoa-fisica",
+            "value": "3"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "Antônio Henrique de Albuquerque Nascimento Vasconcelos Filho",
+            "family": "Nascimento Vasconcelos Filho",
+            "given": [
+              "Antônio",
+              "Henrique",
+              "de Albuquerque"
+            ]
+          }
+        ],
+        "gender": "male",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Paciente: Antônio Henrique de Albuquerque Nascimento Vasconcelos Filho</p></div>"
+        },
+        "birthDate": "1949-12-02",
+        "id": "104cfd0f-f0ff-59e8-bb26-beccbece5066"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:afb97c73-e005-5559-b565-2666019193d2",
+      "resource": {
+        "resourceType": "Organization",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Organization-uv-ips|2.0.1"
+          ]
+        },
+        "name": "ClickPalm",
+        "address": [
+          {
+            "country": "BR"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>ClickPalm</p></div>"
+        },
+        "id": "afb97c73-e005-5559-b565-2666019193d2"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9e448916-b41e-58ab-aea1-5accf5bafcde",
+      "resource": {
+        "resourceType": "Condition",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "C34.1"
+            }
+          ],
+          "text": "Neoplasia maligna do lobo superior, brônquio ou pulmão"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Diagnóstico: Neoplasia maligna do lobo superior, brônquio ou pulmão</p></div>"
+        },
+        "id": "9e448916-b41e-58ab-aea1-5accf5bafcde"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1082ecfc-d259-5249-9656-12759176b6fd",
+      "resource": {
+        "resourceType": "Condition",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips|2.0.1"
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "problem-list-item"
+              }
+            ]
+          }
+        ],
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "resolved"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "C78.0"
+            }
+          ],
+          "text": "Neoplasia maligna secundária do pulmão"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Diagnóstico: Neoplasia maligna secundária do pulmão</p></div>"
+        },
+        "onsetDateTime": "2022-06-14",
+        "note": [
+          {
+            "text": "Sem observações adicionais registradas pelo prontuário"
+          }
+        ],
+        "id": "1082ecfc-d259-5249-9656-12759176b6fd"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:374acccf-dd8e-501f-892c-e006ef049796",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        },
+        "status": "active",
+        "medicationCodeableConcept": {
+          "text": "Medicamento sem datas e sem posologia"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Medicamento: Medicamento sem datas e sem posologia</p></div>"
+        },
+        "id": "374acccf-dd8e-501f-892c-e006ef049796"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:36a50f14-01c0-5060-a252-b1b7343ec406",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        },
+        "status": "entered-in-error",
+        "medicationCodeableConcept": {
+          "text": "Medicamento com status não mapeado"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Medicamento: Medicamento com status não mapeado</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "1 comprimido ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2024-01-10"
+        },
+        "id": "36a50f14-01c0-5060-a252-b1b7343ec406"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6eac2d80-ee6e-54e6-992d-f429ba2ef7c8",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        },
+        "status": "unknown",
+        "medicationCodeableConcept": {
+          "text": "Medicamento com status desconhecido"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Medicamento: Medicamento com status desconhecido</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "10 mg ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "start": "2023-05-01",
+          "end": "2024-05-01"
+        },
+        "id": "6eac2d80-ee6e-54e6-992d-f429ba2ef7c8"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:814ce36c-dbe8-58c1-9211-ca337b470c1d",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips|2.0.1"
+          ]
+        },
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "text": "Medicamento só com término"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Medicamento: Medicamento só com término</p></div>"
+        },
+        "dosage": [
+          {
+            "text": "20 mg ao dia"
+          }
+        ],
+        "effectivePeriod": {
+          "end": "2025-02-01"
+        },
+        "id": "814ce36c-dbe8-58c1-9211-ca337b470c1d"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:aaf9ae95-fcdb-5051-be05-df8f5c7d22ab",
+      "resource": {
+        "resourceType": "Procedure",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387713003",
+              "display": "Surgical procedure (procedure)"
+            }
+          ],
+          "text": "Lobectomia superior direita"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Procedimento: Lobectomia superior direita</p></div>"
+        },
+        "id": "aaf9ae95-fcdb-5051-be05-df8f5c7d22ab"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:eb5c7efb-f382-5dd0-a762-19d3cc9ffcdb",
+      "resource": {
+        "resourceType": "Procedure",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        },
+        "status": "unknown",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "367336001",
+              "display": "Chemotherapy (procedure)"
+            }
+          ],
+          "text": "Carboplatina + Paclitaxel"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Procedimento: Carboplatina + Paclitaxel</p></div>"
+        },
+        "performedPeriod": {
+          "start": "2024-03-01",
+          "end": "2024-07-01"
+        },
+        "note": [
+          {
+            "text": "Tipo: Paliativo; Ciclos: 4"
+          }
+        ],
+        "id": "eb5c7efb-f382-5dd0-a762-19d3cc9ffcdb"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3b5f09fd-8ef9-521b-9652-2275db681cd3",
+      "resource": {
+        "resourceType": "Procedure",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        },
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "71388002",
+              "display": "Procedure (procedure)"
+            }
+          ],
+          "text": "Procedimento sem data"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Procedimento: Procedimento sem data</p></div>"
+        },
+        "note": [
+          {
+            "text": "Local: não informado"
+          }
+        ],
+        "id": "3b5f09fd-8ef9-521b-9652-2275db681cd3"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:45fcbce3-215f-513c-a139-ff17e9849cf5",
+      "resource": {
+        "resourceType": "Procedure",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips|2.0.1"
+          ]
+        },
+        "status": "in-progress",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "33195004",
+              "display": "Radiation therapy (procedure)"
+            }
+          ],
+          "text": "Radioterapia paliativa em andamento sem término"
+        },
+        "subject": {
+          "reference": "urn:uuid:104cfd0f-f0ff-59e8-bb26-beccbece5066"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Procedimento: Radioterapia paliativa em andamento sem término</p></div>"
+        },
+        "performedDateTime": "2026-10-12",
+        "id": "45fcbce3-215f-513c-a139-ff17e9849cf5"
+      }
+    }
+  ]
+}
