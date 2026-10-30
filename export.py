@@ -503,6 +503,6 @@ def render_export(dados, contexto=None):
             )
         else:
             st.caption(
-                "As observações ou as opções do paciente mudaram depois da última "
+                "As observações ou as opções do paciente mudaram depois do último "
                 "PDF gerado. Gere o PDF de novo para incluí-las."
             )
