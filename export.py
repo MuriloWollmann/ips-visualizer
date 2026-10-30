@@ -197,7 +197,10 @@ def _secao_problemas(itens, notas, largura_util):
         linhas.append(_linha_mensagem(largura_util))
     else:
         linhas.append(_linha_tabela(
-            ["Problema"], [[p.name for p in itens]], [1], largura_util
+            ["Problema", "Situação"],
+            [[p.name for p in itens], [p.status for p in itens]],
+            [6, 2],
+            largura_util,
         ))
     linhas += _linhas_observacoes(notas, largura_util)
     return _secao("Lista de problemas", linhas)
@@ -503,6 +506,6 @@ def render_export(dados, contexto=None):
             )
         else:
             st.caption(
-                "As observações ou as opções do paciente mudaram depois do último "
+                "As observações ou as opções do paciente mudaram depois da última "
                 "PDF gerado. Gere o PDF de novo para incluí-las."
             )

@@ -1,3 +1,4 @@
+import html
 import re
 import textwrap
 from datetime import date, datetime, timedelta
@@ -73,9 +74,9 @@ Se o documento não puder ser lido, a ferramenta avisa e deixa os detalhes técn
 **O que você vê**
 
 - **Resumo no topo:** quantos registros existem em cada seção. O traço "—" indica que não há informação disponível naquela seção.
-- **Seções:** clique no título para recolher ou expandir. Itens com datas aparecem em linhas do tempo (medicamentos, diagnósticos e procedimentos); os demais, em cartões. Logo acima do resumo ficam o nome e a idade do paciente, quando o documento os traz (os demais dados, como CPF, contato e endereço, ficam recolhidos em \"Dados do paciente\"), e uma linha sobre a origem (API ou JSON colado) e a data de geração do documento.
+- **Seções:** clique no título para recolher ou expandir. Itens com datas aparecem em linhas do tempo (medicamentos, diagnósticos e procedimentos); os demais (alergias e lista de problemas), em post-its coloridos pela situação: amarelo para ativo, cinza para inativo e verde para resolvido. Logo acima do resumo ficam o nome e a idade do paciente, quando o documento os traz (os demais dados, como CPF, contato e endereço, ficam recolhidos em \"Dados do paciente\"), e uma linha sobre a origem (API ou JSON colado) e a data de geração do documento.
 - **Detalhes:** nos gráficos, passe o mouse sobre uma barra ou marcador para ver mais informações do item. Nos diagnósticos, que aparecem somente na linha do tempo, isso mostra a descrição, o estadiamento, as datas e a observação.
-- **Alergias:** mostram a data de início e, quando o documento informa que a alergia não foi confirmada, o aviso "Não confirmada".
+- **Alergias:** cada alergia é um post-it e mostra a data de início e, quando o documento informa que a alergia não foi confirmada, o aviso "Não confirmada".
 - **Registros sem data:** itens sem data não entram no gráfico e aparecem em uma lista logo abaixo dele.
 - **Situação:** a situação de cada item (por exemplo, em uso ou encerrado) vem do próprio documento.
 - **Ordem:** alergias, medicamentos, diagnósticos e procedimentos aparecem em ordem cronológica, do início mais antigo ao mais recente, com os itens sem data no fim. Na lista de problemas, os ativos vêm primeiro. Períodos muito curtos ganham uma largura mínima no gráfico para continuarem visíveis; as datas exatas estão na tabela e ao passar o mouse.
@@ -326,10 +327,36 @@ def _selo_status(status: str) -> str:
     return "🟢 Resolvido"
 
 
-def _selo_condicao(status: str) -> str | None:
-    # As doenças do cadastro chegam sempre "active"; o diagnóstico pode chegar "inactive" (com
-    # data de fim). O selo só aparece quando o status traz informação.
-    return None if status == "Ativo" else _selo_status(status)
+# Cores dos post-its: (fundo, borda) por situação. A cor reforça o selo de texto, não o substitui.
+CORES_POSTIT = {
+    "Ativo": ("#FFF1A8", "#D9B800"),
+    "Inativo": ("#E4E4E4", "#A8A8A8"),
+    "Resolvido": ("#CFEFCB", "#6FB86A"),
+    "Ausencia": ("#F6F6F6", "#BDBDBD"),
+}
+
+_CSS_POSTITS = (
+    "<style>"
+    ".postits{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:4px 0 8px}"
+    ".postit{padding:12px 14px;border-radius:3px 3px 14px 3px;color:#262626;"
+    "box-shadow:2px 3px 6px rgba(0,0,0,.22);border-left:5px solid;line-height:1.35}"
+    ".postit-titulo{font-weight:700;font-size:1rem;margin-bottom:6px;overflow-wrap:anywhere}"
+    ".postit-linha{font-size:.85rem}"
+    "</style>"
+)
+
+
+def _postit(titulo: str, linhas: list[str], cor: str, tracejado: bool = False) -> str:
+    fundo, borda = CORES_POSTIT[cor]
+    estilo = f"background:{fundo};border-left-color:{borda};"
+    if tracejado:
+        estilo += f"border:1px dashed {borda};"
+    corpo = "".join(f'<div class="postit-linha">{html.escape(l)}</div>' for l in linhas)
+    return f'<div class="postit" style="{estilo}"><div class="postit-titulo">{html.escape(titulo)}</div>{corpo}</div>'
+
+
+def _mostrar_postits(postits: list[str]):
+    st.markdown(_CSS_POSTITS + '<div class="postits">' + "".join(postits) + "</div>", unsafe_allow_html=True)
 
 
 def render_allergies(cartoes: list[AllergyCardData]):
@@ -337,18 +364,18 @@ def render_allergies(cartoes: list[AllergyCardData]):
         st.info(MSG_INDISPONIVEL)
         return
 
-    colunas = st.columns(min(len(cartoes), 4))
-    for i, cartao in enumerate(cartoes):
-        with colunas[i % len(colunas)]:
-            st.markdown(f"**{cartao.name}**")
-            if cartao.is_absence:
-                st.caption("⚪ Sem registro de alergia")
-            else:
-                st.caption(_selo_status(cartao.status))
-                if cartao.confirmation:
-                    st.caption(f"⚠️ {cartao.confirmation}")
-                if cartao.start_date:
-                    st.caption(f"Início: {cartao.start_date}")
+    postits = []
+    for cartao in cartoes:
+        if cartao.is_absence:
+            postits.append(_postit(cartao.name, ["Sem registro de alergia"], "Ausencia", tracejado=True))
+            continue
+        linhas = [_selo_status(cartao.status)]
+        if cartao.confirmation:
+            linhas.append(f"⚠️ {cartao.confirmation}")
+        if cartao.start_date:
+            linhas.append(f"Início: {cartao.start_date}")
+        postits.append(_postit(cartao.name, linhas, cartao.status))
+    _mostrar_postits(postits)
 
 
 def render_problems(cartoes: list[ProblemCardData]):
@@ -356,13 +383,10 @@ def render_problems(cartoes: list[ProblemCardData]):
         st.info(MSG_INDISPONIVEL)
         return
 
-    colunas = st.columns(min(len(cartoes), 4))
-    for i, cartao in enumerate(cartoes):
-        with colunas[i % len(colunas)]:
-            st.markdown(f"**{cartao.name}**")
-            selo = _selo_condicao(cartao.status)
-            if selo:
-                st.caption(selo)
+    postits = []
+    for cartao in cartoes:
+        postits.append(_postit(cartao.name, [_selo_status(cartao.status)], cartao.status))
+    _mostrar_postits(postits)
 
 
 def render_diagnostic_results(cartoes: list[DiagnosticCardData]):
