@@ -29,6 +29,9 @@ with ajuda:
 def limpar_resultado():
     st.session_state["observacoes"] = {}
     st.session_state.pop("pdf_exportado", None)
+    # a finalidade do PDF vale para o documento atual; um novo documento começa sem ela
+    st.session_state.pop("finalidade_opcao", None)
+    st.session_state.pop("finalidade_outra", None)
 
 
 def processar_documento(raw_json: str, mensagem_erro: str, fonte: str, detalhes_extra: str = ""):

@@ -383,6 +383,9 @@ def gerar_pdf(dados, observacoes, contexto=None) -> bytes:
         if contexto.get("detalhes_paciente"):
             for detalhe in linhas_dados_paciente(contexto.get("paciente")):
                 opcionais.append((html.escape(detalhe, quote=False), 12, "#444", 22))
+    finalidade = (contexto.get("finalidade") or "").strip()
+    if finalidade:
+        opcionais.append((f"<b>Finalidade:</b> {html.escape(finalidade, quote=False)}", 14, "#222", 28))
     extra = sum(altura for *_, altura in opcionais)
     margem_topo = MARGEM_TOPO + extra
 
@@ -439,6 +442,19 @@ def gerar_pdf(dados, observacoes, contexto=None) -> bytes:
 
 # ---------- interface ----------
 
+OPCAO_NENHUMA = "Não informar"
+OPCAO_OUTRA = "Outra"
+OPCOES_FINALIDADE = [
+    OPCAO_NENHUMA,
+    "Consulta",
+    "Encaminhamento",
+    "Segunda opinião",
+    "Continuidade do cuidado",
+    OPCAO_OUTRA,
+]
+MAX_FINALIDADE = 120
+
+
 def render_export(dados, contexto=None):
     st.divider()
     contexto = contexto or {}
@@ -458,10 +474,26 @@ def render_export(dados, contexto=None):
                 key="incluir_dados_paciente",
                 disabled=not incluir,
             ) and incluir
+    opcao = st.selectbox(
+        "Finalidade do PDF (opcional)",
+        OPCOES_FINALIDADE,
+        key="finalidade_opcao",
+        help="Se escolhida, aparece no cabeçalho do PDF.",
+    )
+    finalidade = ""
+    if opcao == OPCAO_OUTRA:
+        finalidade = st.text_input(
+            "Descreva a finalidade",
+            key="finalidade_outra",
+            max_chars=MAX_FINALIDADE,
+        ).strip()
+    elif opcao != OPCAO_NENHUMA:
+        finalidade = opcao
     contexto_imagem = {
         **contexto,
         "paciente": contexto.get("paciente") if incluir else None,
         "detalhes_paciente": incluir_detalhes,
+        "finalidade": finalidade,
     }
 
     if st.button("Gerar PDF completo", icon=":material/picture_as_pdf:"):
@@ -488,6 +520,7 @@ def render_export(dados, contexto=None):
                     "observacoes": copy.deepcopy(observacoes),
                     "incluir_paciente": incluir,
                     "incluir_detalhes": incluir_detalhes,
+                    "finalidade": finalidade,
                 }
 
     guardada = st.session_state.get("pdf_exportado")
@@ -496,6 +529,7 @@ def render_export(dados, contexto=None):
             guardada["observacoes"] == observacoes
             and guardada.get("incluir_paciente", False) == incluir
             and guardada.get("incluir_detalhes", False) == incluir_detalhes
+            and guardada.get("finalidade", "") == finalidade
         ):
             st.download_button(
                 "Baixar PDF completo (com observações)",
@@ -506,6 +540,6 @@ def render_export(dados, contexto=None):
             )
         else:
             st.caption(
-                "As observações ou as opções do paciente mudaram depois da última "
+                "As observações ou as opções do PDF mudaram depois do último "
                 "PDF gerado. Gere o PDF de novo para incluí-las."
             )

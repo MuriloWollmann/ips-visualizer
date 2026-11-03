@@ -98,6 +98,7 @@ As observações são suas: não fazem parte do documento clínico e não são e
 Depois de processar um documento, é possível gerar um PDF de uma página com o cabeçalho, o resumo com a contagem de registros, todas as seções, os gráficos, os detalhes de cada item em tabelas e as observações, e então baixá-lo.
 
 - O nome e a idade do paciente só entram no PDF se você marcar a opção "Incluir nome e idade do paciente no PDF". Uma segunda opção, "Incluir demais dados do paciente", acrescenta nascimento, sexo, CPF, identificador, contatos e endereço. As duas vêm desmarcadas.
+- O campo opcional "Finalidade do PDF" (consulta, encaminhamento, segunda opinião, continuidade do cuidado ou outra, com texto livre de até 120 caracteres) acrescenta uma linha "Finalidade" ao cabeçalho do PDF. Ele começa vazio a cada documento processado.
 - O PDF mostra o estado do momento em que foi gerado. Se você alterar as observações ou essa opção depois, gere o PDF de novo.
 - Se você incluir dados pessoais no PDF, trate o arquivo conforme as regras de proteção de dados aplicáveis (LGPD).
 
