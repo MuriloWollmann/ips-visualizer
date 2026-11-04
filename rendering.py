@@ -89,7 +89,7 @@ Significa que o documento não trouxe dados naquela seção. Isso **não** indic
 
 **Observações**
 
-Cada seção tem um campo para registrar uma observação, com um nome opcional. A observação aparece com o nome informado (ou "Observação do Usuário"), junto da data e da hora em que foi adicionada, e pode ser editada ou removida a qualquer momento. Uma observação editada é identificada como tal, e a data e a hora mostradas continuam sendo as do primeiro registro.
+Cada seção tem um campo para registrar uma observação, com um nome opcional. A observação aparece com o nome informado (ou "Observação do Usuário"), junto da data e da hora em que foi adicionada, e pode ser editada ou removida a qualquer momento. Uma observação editada é identificada como tal, e a data e a hora mostradas passam a ser as da última edição.
 
 As observações são suas: não fazem parte do documento clínico e não são enviadas à ClickPalm nem a outro sistema. Elas existem apenas durante a sessão de uso e são descartadas ao processar outro documento ou ao fechar ou recarregar a página.
 
@@ -98,7 +98,7 @@ As observações são suas: não fazem parte do documento clínico e não são e
 Depois de processar um documento, é possível gerar um PDF de uma página com o cabeçalho, o resumo com a contagem de registros, todas as seções, os gráficos, os detalhes de cada item em tabelas e as observações, e então baixá-lo.
 
 - O nome e a idade do paciente só entram no PDF se você marcar a opção "Incluir nome e idade do paciente no PDF". Uma segunda opção, "Incluir demais dados do paciente", acrescenta nascimento, sexo, CPF, identificador, contatos e endereço. As duas vêm desmarcadas.
-- O campo opcional "Finalidade do PDF" (consulta, encaminhamento, segunda opinião, continuidade do cuidado ou outra, com texto livre de até 120 caracteres) acrescenta uma linha "Finalidade" ao cabeçalho do PDF. Ele começa vazio a cada documento processado.
+- O campo obrigatório "Finalidade do PDF" (consulta, encaminhamento, segunda opinião, continuidade do cuidado ou outra, com texto livre de até 120 caracteres) acrescenta uma linha "Finalidade" ao cabeçalho do PDF. O PDF só pode ser gerado depois de informá-la, e o campo começa vazio a cada documento processado.
 - O PDF mostra o estado do momento em que foi gerado. Se você alterar as observações ou essa opção depois, gere o PDF de novo.
 - Se você incluir dados pessoais no PDF, trate o arquivo conforme as regras de proteção de dados aplicáveis (LGPD).
 
@@ -315,6 +315,7 @@ def _formulario_edicao(secao: str, i: int, nota: dict, chave_edicao: str):
                 nota["texto"] = novo_texto
                 nota["autor"] = novo_autor
                 nota["editada"] = True
+                nota["data_hora"] = datetime.now(FUSO).strftime("%d/%m/%Y %H:%M")
                 st.session_state["nome_usuario"] = novo_autor
             st.session_state.pop(chave_edicao, None)
             st.rerun()

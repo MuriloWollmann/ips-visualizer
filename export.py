@@ -442,10 +442,8 @@ def gerar_pdf(dados, observacoes, contexto=None) -> bytes:
 
 # ---------- interface ----------
 
-OPCAO_NENHUMA = "Não informar"
 OPCAO_OUTRA = "Outra"
 OPCOES_FINALIDADE = [
-    OPCAO_NENHUMA,
     "Consulta",
     "Encaminhamento",
     "Segunda opinião",
@@ -475,10 +473,16 @@ def render_export(dados, contexto=None):
                 disabled=not incluir,
             ) and incluir
     opcao = st.selectbox(
-        "Finalidade do PDF (opcional)",
+        "Finalidade do PDF (obrigatória)",
         OPCOES_FINALIDADE,
+        index=None,
+        placeholder="Selecione a finalidade",
         key="finalidade_opcao",
-        help="Se escolhida, aparece no cabeçalho do PDF.",
+        help=(
+            "Indique para que este PDF será usado, por exemplo uma consulta ou um "
+            "encaminhamento. É obrigatória para gerar o PDF. O texto aparece no "
+            "cabeçalho do PDF, abaixo do paciente, e não na tela."
+        ),
     )
     finalidade = ""
     if opcao == OPCAO_OUTRA:
@@ -487,7 +491,7 @@ def render_export(dados, contexto=None):
             key="finalidade_outra",
             max_chars=MAX_FINALIDADE,
         ).strip()
-    elif opcao != OPCAO_NENHUMA:
+    elif opcao:
         finalidade = opcao
     contexto_imagem = {
         **contexto,
@@ -496,7 +500,12 @@ def render_export(dados, contexto=None):
         "finalidade": finalidade,
     }
 
-    if st.button("Gerar PDF completo", icon=":material/picture_as_pdf:"):
+    if st.button(
+        "Gerar PDF completo",
+        icon=":material/picture_as_pdf:",
+        disabled=not finalidade,
+        help=None if finalidade else "Informe a finalidade do PDF para gerá-lo.",
+    ):
         with st.spinner("Gerando o PDF..."):
             try:
                 pdf = gerar_pdf(dados, observacoes, contexto_imagem)
