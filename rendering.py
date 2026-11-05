@@ -20,23 +20,23 @@ from transformation import (
     ProcedureTimelineData,
 )
 
-COR_PROCEDIMENTO = "#3b7dd8"  # períodos (barras)
-COR_PROCEDIMENTO_PONTO = "#e08a2e"  # data única ou sem término (losangos)
+COR_PROCEDIMENTO = "#9dbcf0"  # períodos (barras)
+COR_PROCEDIMENTO_PONTO = "#1f4e99"  # data única ou sem término (losangos)
 
 FUSO = ZoneInfo("America/Sao_Paulo")
 
 CORES_MEDICAMENTO = {
-    "Em uso": "#2e9e5b",
+    "Em uso": "#e0b020",
     "Planejado": "#3b7dd8",
     "Encerrado": "#8a8f98",
     "Interrompido": "#c0504d",
-    "Em pausa": "#d9a441",
+    "Em pausa": "#9b7fd1",
     "Situação desconhecida": "#c4c7cc",
 }
 
 CORES_DIAGNOSTICO = {
-    "Ativo": "#c0504d",
-    "Inativo": "#d9a441",
+    "Ativo": "#e0b020",
+    "Inativo": "#8a8f98",
     "Resolvido": "#2e9e5b",
 }
 
@@ -74,14 +74,14 @@ Se o documento não puder ser lido, a ferramenta avisa e deixa os detalhes técn
 **O que você vê**
 
 - **Resumo no topo:** quantos registros existem em cada seção. O traço "—" indica que não há informação disponível naquela seção.
-- **Seções:** clique no título para recolher ou expandir. Itens com datas aparecem em linhas do tempo (medicamentos, diagnósticos e procedimentos); os demais (alergias e lista de problemas), em post-its coloridos pela situação: amarelo para ativo, cinza para inativo e verde para resolvido. Logo acima do resumo ficam o nome e a idade do paciente, quando o documento os traz (os demais dados, como CPF, contato e endereço, ficam recolhidos em \"Dados do paciente\"), e uma linha sobre a origem (API ou JSON colado) e a data de geração do documento.
+- **Seções:** clique no título para recolher ou expandir. Itens com datas aparecem em linhas do tempo (medicamentos, diagnósticos e procedimentos); os demais (alergias e lista de problemas), em post-its coloridos pela situação: amarelo para ativo, cinza para inativo e verde para resolvido. Logo acima do resumo fica o nome do paciente, quando o documento o traz (os demais dados, como idade, CPF, contato e endereço, ficam recolhidos em \"Dados do paciente\"), e uma linha sobre a origem (API ou JSON colado) e a data de geração do documento.
 - **Detalhes:** nos gráficos, passe o mouse sobre uma barra ou marcador para ver mais informações do item. Nos diagnósticos, que aparecem somente na linha do tempo, isso mostra a descrição, o estadiamento, as datas e a observação.
 - **Alergias:** cada alergia é um post-it e mostra a data de início e, quando o documento informa que a alergia não foi confirmada, o aviso "Não confirmada".
 - **Registros sem data:** itens sem data não entram no gráfico e aparecem em uma lista logo abaixo dele.
-- **Situação:** a situação de cada item (por exemplo, em uso ou encerrado) vem do próprio documento.
+- **Situação:** a situação de cada item (por exemplo, em uso ou encerrado) vem do próprio documento. As cores seguem o mesmo padrão em todo o app: amarelo para ativo ou em uso, azul para planejado, lilás para em pausa, vermelho para interrompido, cinza para encerrado ou inativo e verde para resolvido. A linha tracejada cinza escura marca "hoje". O texto da situação sempre acompanha a cor.
 - **Ordem:** alergias, medicamentos, diagnósticos e procedimentos aparecem em ordem cronológica, do início mais antigo ao mais recente, com os itens sem data no fim. Na lista de problemas, os ativos vêm primeiro. Períodos muito curtos ganham uma largura mínima no gráfico para continuarem visíveis; as datas exatas estão na tabela e ao passar o mouse.
 - **Mesmo diagnóstico mais de uma vez:** se o mesmo CID aparece mais de uma vez no documento (por exemplo, uma recidiva), cada registro é uma barra própria, na mesma linha do gráfico, e uma linha própria na tabela do PDF. O mesmo vale para um medicamento retomado depois de interrompido.
-- **Procedimentos:** períodos aparecem como barras azuis, e datas únicas ou sem término como losangos laranja.
+- **Procedimentos:** períodos aparecem como barras azuis, e datas únicas ou sem término como losangos azul-escuros.
 
 **"Informação indisponível"**
 
@@ -97,7 +97,7 @@ As observações são suas: não fazem parte do documento clínico e não são e
 
 Depois de processar um documento, é possível gerar um PDF de uma página com o cabeçalho, o resumo com a contagem de registros, todas as seções, os gráficos, os detalhes de cada item em tabelas e as observações, e então baixá-lo.
 
-- O nome e a idade do paciente só entram no PDF se você marcar a opção "Incluir nome e idade do paciente no PDF". Uma segunda opção, "Incluir demais dados do paciente", acrescenta nascimento, sexo, CPF, identificador, contatos e endereço. As duas vêm desmarcadas.
+- O nome e a idade do paciente só entram no PDF se você marcar, separadamente, as opções "Incluir nome do paciente no PDF" e "Incluir idade do paciente no PDF". Uma terceira opção, "Incluir demais dados do paciente" (disponível quando o nome é incluído), acrescenta nascimento, sexo, CPF, identificador, contatos e endereço. Todas vêm desmarcadas.
 - O campo obrigatório "Finalidade do PDF" (consulta, encaminhamento, segunda opinião, continuidade do cuidado ou outra, com texto livre de até 120 caracteres) acrescenta uma linha "Finalidade" ao cabeçalho do PDF. O PDF só pode ser gerado depois de informá-la, e o campo começa vazio a cada documento processado.
 - O PDF mostra o estado do momento em que foi gerado. Se você alterar as observações ou essa opção depois, gere o PDF de novo.
 - Se você incluir dados pessoais no PDF, trate o arquivo conforme as regras de proteção de dados aplicáveis (LGPD).
@@ -181,10 +181,12 @@ def linhas_dados_paciente(paciente: PatientData | None) -> list[str]:
 
 
 def render_contexto(paciente: PatientData | None, documento: DocumentData | None, fonte: str | None):
-    linha = texto_paciente(paciente)
-    if linha:
-        st.markdown(f"**Paciente:** {linha}")
+    if paciente is not None and paciente.name:
+        st.markdown(f"**Paciente:** {paciente.name}")
         grupos = _grupos_dados_paciente(paciente)
+        if paciente.age is not None:
+            idade = f"Idade: {paciente.age} {'ano' if paciente.age == 1 else 'anos'}"
+            grupos = [[idade] + grupos[0]] + grupos[1:] if grupos else [[idade]]
         if grupos:
             with st.expander("Dados do paciente"):
                 for grupo in grupos:
@@ -323,9 +325,9 @@ def _formulario_edicao(secao: str, i: int, nota: dict, chave_edicao: str):
 
 def _selo_status(status: str) -> str:
     if status == "Ativo":
-        return "🔴 Ativo"
+        return "🟡 Ativo"
     if status == "Inativo":
-        return "🟡 Inativo"
+        return "⚪ Inativo"
     return "🟢 Resolvido"
 
 
@@ -487,12 +489,12 @@ def figura_diagnosticos(cartoes: list[DiagnosticCardData]):
         type="line",
         x0=pd.Timestamp(hoje), x1=pd.Timestamp(hoje),
         y0=0, y1=1, yref="paper",
-        line=dict(color="#d64545", dash="dash", width=1),
+        line=dict(color="#4a4f57", dash="dash", width=1),
     )
     fig.add_annotation(
         x=pd.Timestamp(hoje), y=1, yref="paper",
         text="hoje", showarrow=False, yanchor="bottom",
-        font=dict(color="#d64545"),
+        font=dict(color="#4a4f57"),
     )
     fig.update_layout(
         height=120 + 40 * len(df) + 14 * sum(r.count('<br>') for r in df['Diagnóstico']),
@@ -556,12 +558,12 @@ def figura_medicamentos(itens: list[MedicationTimelineData]):
         type="line",
         x0=pd.Timestamp(hoje), x1=pd.Timestamp(hoje),
         y0=0, y1=1, yref="paper",
-        line=dict(color="#d64545", dash="dash", width=1),
+        line=dict(color="#4a4f57", dash="dash", width=1),
     )
     fig.add_annotation(
         x=pd.Timestamp(hoje), y=1, yref="paper",
         text="hoje", showarrow=False, yanchor="bottom",
-        font=dict(color="#d64545"),
+        font=dict(color="#4a4f57"),
     )
     fig.update_layout(
         height=120 + 40 * len(df),
@@ -665,12 +667,12 @@ def figura_procedimentos(itens: list[ProcedureTimelineData]):
         type="line",
         x0=pd.Timestamp(hoje), x1=pd.Timestamp(hoje),
         y0=0, y1=1, yref="paper",
-        line=dict(color="#d64545", dash="dash", width=1),
+        line=dict(color="#4a4f57", dash="dash", width=1),
     )
     fig.add_annotation(
         x=pd.Timestamp(hoje), y=1, yref="paper",
         text="hoje", showarrow=False, yanchor="bottom",
-        font=dict(color="#d64545"),
+        font=dict(color="#4a4f57"),
     )
     fig.update_layout(
         height=150 + 50 * len(raias),

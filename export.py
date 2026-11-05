@@ -283,7 +283,7 @@ def _linha_hoje(fig, linha, hoje):
         ts = pd.Timestamp(hoje)
         fig.add_shape(
             type="line", x0=ts, x1=ts, y0=0, y1=1, xref=xref, yref=yref,
-            line=dict(color="#d64545", dash="dash", width=1),
+            line=dict(color="#4a4f57", dash="dash", width=1),
         )
     except Exception:
         pass  # detalhe decorativo: não pode impedir a exportação
@@ -359,7 +359,7 @@ def gerar_pdf(dados, observacoes, contexto=None) -> bytes:
                 fig.add_trace(traco, row=i, col=1)
             fig.add_trace(go.Scatter(
                 x=[None], y=[None], mode="lines",
-                line=dict(color="#d64545", dash="dash", width=1),
+                line=dict(color="#4a4f57", dash="dash", width=1),
                 name="hoje", legend=nome_legenda, showlegend=True,
             ), row=i, col=1)
             legendas[nome_legenda] = dict(
@@ -374,15 +374,26 @@ def gerar_pdf(dados, observacoes, contexto=None) -> bytes:
             for traco in linha["tracos"]:
                 fig.add_trace(traco, row=i, col=1)
 
-    linha_paciente = texto_paciente(contexto.get("paciente"))
+    paciente = contexto.get("paciente")
+    linha_paciente = None
+    if paciente is not None:
+        idade = None
+        if contexto.get("incluir_idade") and paciente.age is not None:
+            idade = f"{paciente.age} {'ano' if paciente.age == 1 else 'anos'}"
+        if contexto.get("incluir_nome"):
+            linha_paciente = f"<b>Paciente:</b> {html.escape(paciente.name, quote=False)}"
+            if idade:
+                linha_paciente += f" · {idade}"
+        elif idade:
+            linha_paciente = f"<b>Idade:</b> {idade}"
     linha_doc = texto_documento(contexto.get("documento"), contexto.get("fonte"))
     # linhas opcionais do cabeçalho, de cima para baixo: (texto, tamanho, cor, altura da linha em px)
     opcionais = []
     if linha_paciente:
-        opcionais.append((f"<b>Paciente:</b> {html.escape(linha_paciente, quote=False)}", 14, "#222", 28))
-        if contexto.get("detalhes_paciente"):
-            for detalhe in linhas_dados_paciente(contexto.get("paciente")):
-                opcionais.append((html.escape(detalhe, quote=False), 12, "#444", 22))
+        opcionais.append((linha_paciente, 14, "#222", 28))
+    if paciente is not None and contexto.get("detalhes_paciente"):
+        for detalhe in linhas_dados_paciente(paciente):
+            opcionais.append((html.escape(detalhe, quote=False), 12, "#444", 22))
     finalidade = (contexto.get("finalidade") or "").strip()
     if finalidade:
         opcionais.append((f"<b>Finalidade:</b> {html.escape(finalidade, quote=False)}", 14, "#222", 28))
@@ -459,13 +470,19 @@ def render_export(dados, contexto=None):
     observacoes = st.session_state.get("observacoes", {})
     tem_paciente = texto_paciente(contexto.get("paciente")) is not None
     incluir = False
+    incluir_idade = False
     incluir_detalhes = False
     if tem_paciente:
         incluir = st.checkbox(
-            "Incluir nome e idade do paciente no PDF",
+            "Incluir nome do paciente no PDF",
             key="incluir_paciente_imagem",
             help="Desmarcado, o PDF não traz dados que identifiquem o paciente.",
         )
+        if contexto["paciente"].age is not None:
+            incluir_idade = st.checkbox(
+                "Incluir idade do paciente no PDF",
+                key="incluir_idade_imagem",
+            )
         if linhas_dados_paciente(contexto.get("paciente")):
             incluir_detalhes = st.checkbox(
                 "Incluir demais dados do paciente (nascimento, sexo, CPF, contato e endereço)",
@@ -495,7 +512,8 @@ def render_export(dados, contexto=None):
         finalidade = opcao
     contexto_imagem = {
         **contexto,
-        "paciente": contexto.get("paciente") if incluir else None,
+        "incluir_nome": incluir,
+        "incluir_idade": incluir_idade,
         "detalhes_paciente": incluir_detalhes,
         "finalidade": finalidade,
     }
@@ -528,6 +546,7 @@ def render_export(dados, contexto=None):
                     "pdf": pdf,
                     "observacoes": copy.deepcopy(observacoes),
                     "incluir_paciente": incluir,
+                    "incluir_idade": incluir_idade,
                     "incluir_detalhes": incluir_detalhes,
                     "finalidade": finalidade,
                 }
@@ -537,6 +556,7 @@ def render_export(dados, contexto=None):
         if (
             guardada["observacoes"] == observacoes
             and guardada.get("incluir_paciente", False) == incluir
+            and guardada.get("incluir_idade", False) == incluir_idade
             and guardada.get("incluir_detalhes", False) == incluir_detalhes
             and guardada.get("finalidade", "") == finalidade
         ):
