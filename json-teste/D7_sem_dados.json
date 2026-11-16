@@ -1,0 +1,335 @@
+{
+  "resourceType": "Bundle",
+  "id": "8c3c9571-3081-5238-9f9f-8ff7c557fb3c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips|2.0.1"
+    ]
+  },
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:8c3c9571-3081-5238-9f9f-8ff7c557fb3c"
+  },
+  "type": "document",
+  "timestamp": "2026-10-30T14:00:00+00:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:7dfb021d-ef3b-54b8-8eca-5c5e9e4645c0",
+      "resource": {
+        "resourceType": "Composition",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Composition-uv-ips|2.0.1"
+          ]
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60591-5",
+              "display": "Patient summary Document"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:772e9519-37f3-558e-a326-57344c8f9d07"
+        },
+        "date": "2026-10-30T14:00:00+00:00",
+        "author": [
+          {
+            "reference": "urn:uuid:773ceed1-e703-5e52-8dcf-de5d1ae439ee"
+          }
+        ],
+        "title": "Resumo Internacional do Paciente",
+        "custodian": {
+          "reference": "urn:uuid:773ceed1-e703-5e52-8dcf-de5d1ae439ee"
+        },
+        "section": [
+          {
+            "title": "Resultados de Diagnósticos",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11450-4"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>informação indisponível</p></div>"
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "unavailable",
+                  "display": "Unavailable"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Lista de Problemas",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11348-0"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>informação indisponível</p></div>"
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "unavailable",
+                  "display": "Unavailable"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Alergias",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "48765-2"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>informação indisponível</p></div>"
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "unavailable",
+                  "display": "Unavailable"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Medicamentos",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "10160-0"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>informação indisponível</p></div>"
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "unavailable",
+                  "display": "Unavailable"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Procedimentos",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "47519-4"
+                }
+              ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>informação indisponível</p></div>"
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "unavailable",
+                  "display": "Unavailable"
+                }
+              ]
+            }
+          }
+        ],
+        "language": "pt-BR",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Resumo Internacional do Paciente</p></div>"
+        },
+        "id": "7dfb021d-ef3b-54b8-8eca-5c5e9e4645c0"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:772e9519-37f3-558e-a326-57344c8f9d07",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips|2.0.1"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "https://clickpalm-fhir.test:8443/identifiers/pessoa-fisica",
+            "value": "2"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "Marina Duarte Pacheco",
+            "family": "Pacheco",
+            "given": [
+              "Marina",
+              "Duarte"
+            ]
+          }
+        ],
+        "gender": "female",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>Paciente: Marina Duarte Pacheco</p></div>"
+        },
+        "birthDate": "1974-08-19",
+        "id": "772e9519-37f3-558e-a326-57344c8f9d07"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:773ceed1-e703-5e52-8dcf-de5d1ae439ee",
+      "resource": {
+        "resourceType": "Organization",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/uv/ips/StructureDefinition/Organization-uv-ips|2.0.1"
+          ]
+        },
+        "name": "ClickPalm",
+        "address": [
+          {
+            "country": "BR"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>ClickPalm</p></div>"
+        },
+        "id": "773ceed1-e703-5e52-8dcf-de5d1ae439ee"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8011f9f7-812d-5785-8b17-2592ba055096",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "78873005",
+              "display": "T category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria T (tumor primário)"
+        },
+        "subject": {
+          "reference": "urn:uuid:772e9519-37f3-558e-a326-57344c8f9d07"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:ef002901-6b6a-5407-96c5-7b81866a23c3"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "T3"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>TNM T (tumor primário): T3</p></div>"
+        },
+        "id": "8011f9f7-812d-5785-8b17-2592ba055096"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ed574662-f494-5c3f-8c44-d138bd737f8c",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277206009",
+              "display": "N category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria N (linfonodos regionais)"
+        },
+        "subject": {
+          "reference": "urn:uuid:772e9519-37f3-558e-a326-57344c8f9d07"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:ef002901-6b6a-5407-96c5-7b81866a23c3"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "N1"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>TNM N (linfonodos regionais): N1</p></div>"
+        },
+        "id": "ed574662-f494-5c3f-8c44-d138bd737f8c"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:03716b93-ba8a-524d-8618-58b9c8033d89",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "277208005",
+              "display": "M category (observable entity)"
+            }
+          ],
+          "text": "Estadiamento TNM: categoria M (metástase à distância)"
+        },
+        "subject": {
+          "reference": "urn:uuid:772e9519-37f3-558e-a326-57344c8f9d07"
+        },
+        "focus": [
+          {
+            "reference": "urn:uuid:ef002901-6b6a-5407-96c5-7b81866a23c3"
+          }
+        ],
+        "valueCodeableConcept": {
+          "text": "M0"
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"pt-BR\" xml:lang=\"pt-BR\"><p>TNM M (metástase à distância): M0</p></div>"
+        },
+        "id": "03716b93-ba8a-524d-8618-58b9c8033d89"
+      }
+    }
+  ]
+}

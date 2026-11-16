@@ -1,0 +1,15 @@
+{
+  "resourceType": "Bundle",
+  "id": "e9ecf48a-faf4-584d-aacd-61256bfe3b62",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips|2.0.1"
+    ]
+  },
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:e9ecf48a-faf4-584d-aacd-61256bfe3b62"
+  },
+  "type": "document",
+  "timestamp": "2026-10-28T11:06:06+00:00"
+}
