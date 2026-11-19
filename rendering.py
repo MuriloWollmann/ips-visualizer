@@ -57,6 +57,10 @@ TEXTO_SOBRE = """
 
 O IPS Visualizer foi desenvolvido para visualizar documentos *International Patient Summary* (IPS) gerados a partir de dados da plataforma ClickPalm. O IPS é um resumo clínico padronizado, em formato FHIR; a ferramenta mostra o conteúdo organizado por seção, com gráficos e cartões. Ela apresenta o que o documento traz: não altera, não corrige e não interpreta clinicamente os dados.
 
+**Créditos**
+
+Ferramenta desenvolvida por **Murilo Antonio Wollmann** como parte do Trabalho de Conclusão de Curso em Ciência da Computação da Universidade de Santa Cruz do Sul (UNISC), em 2026, sob orientação da Profa. Dra. Daniela Duarte da Silva Bagatini. O trabalho, intitulado *Representação visual do International Patient Summary (IPS) estruturado em FHIR*, foi realizado no contexto da plataforma ClickPalm.
+
 **Fonte dos dados**
 
 O documento pode ser obtido pelas opções do seletor no topo da página, que são a consulta à API da plataforma ClickPalm, pelo ID do paciente, e a colagem direta do documento em formato JSON. A consulta à API só fica disponível quando o acesso foi configurado no computador onde a ferramenta roda; sem isso, o campo aparece desabilitado e a colagem de JSON continua funcionando. A consulta é feita no momento do pedido, e o documento não é guardado.
