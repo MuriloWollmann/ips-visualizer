@@ -2,10 +2,12 @@
 
 O aplicativo entra na API como serviço de backend SMART: assina um JWT (client_assertion)
 com a chave privada, troca-o por um token de 5 minutos (client_credentials, escopo
-system/*.rs) e pede o resumo do paciente (GET /fhir/Patient/{id}/$summary).
+sistema, por tipo de recurso) e pede o resumo do paciente (GET /fhir/Patient/{id}/$summary).
 
 Esta camada só obtém o documento: devolve o JSON bruto, sem interpretar o conteúdo.
 """
+import base64
+import json
 import os
 import re
 import time
@@ -15,9 +17,16 @@ from urllib.parse import urlparse
 
 import jwt
 import requests
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec, rsa
 
-ESCOPO = "system/*.rs"
-ALGORITMO = "RS384"
+# Escopos explícitos, os mesmos da collection do ClickPalm: o cadastro da instituição
+# pode não aceitar o curinga system/*.rs.
+ESCOPO = (
+    "system/Patient.rs system/Composition.rs system/AllergyIntolerance.rs "
+    "system/Condition.rs system/MedicationStatement.rs system/Procedure.rs "
+    "system/Observation.rs"
+)
 TIMEOUT_TOKEN = 10
 TIMEOUT_FHIR = 30
 VALIDADE_ASSERTION = 120  # segundos; a API aceita no máximo 300
@@ -30,9 +39,9 @@ BLOQUEIO_CREDENCIAIS = 60  # após invalid_client, não tenta de novo por este t
 VARIAVEIS = (
     "CLICKPALM_BASE_URL",
     "CLICKPALM_CLIENT_ID",
-    "CLICKPALM_KID",
     "CLICKPALM_PRIVATE_KEY_PATH",
 )
+# Opcional (CLICKPALM_KID): se ausente, o kid é calculado da chave (impressão digital RFC 7638).
 
 _ID_PACIENTE = re.compile(r"[1-9][0-9]{0,9}")
 
@@ -50,7 +59,7 @@ class ErroApi(Exception):
 class ConfigApi:
     base_url: str
     client_id: str
-    kid: str
+    kid: str  # vazio = calculado da chave
     caminho_chave: str
 
 
@@ -75,10 +84,19 @@ def carregar_configuracao(*fontes) -> tuple["ConfigApi | None", list[str]]:
     faltando = [n for n, v in valores.items() if not v]
     if faltando:
         return None, faltando
+    kid = ""
+    for fonte in (*fontes, os.environ):
+        try:
+            candidato = fonte.get("CLICKPALM_KID") if fonte is not None else None
+        except Exception:
+            candidato = None
+        if candidato and str(candidato).strip():
+            kid = str(candidato).strip()
+            break
     return ConfigApi(
         base_url=valores["CLICKPALM_BASE_URL"].rstrip("/"),
         client_id=valores["CLICKPALM_CLIENT_ID"],
-        kid=valores["CLICKPALM_KID"],
+        kid=kid,
         caminho_chave=valores["CLICKPALM_PRIVATE_KEY_PATH"],
     ), []
 
@@ -90,6 +108,38 @@ def validar_id_paciente(texto: str) -> str:
             "Informe o ID do paciente: apenas números, sem zeros à esquerda, com até 10 dígitos."
         )
     return id_paciente
+
+
+def _b64url(dados: bytes) -> str:
+    return base64.urlsafe_b64encode(dados).rstrip(b"=").decode()
+
+
+def _inteiro(n: int) -> str:
+    return _b64url(n.to_bytes((n.bit_length() + 7) // 8, "big"))
+
+
+def _algoritmo_e_kid(chave_pem: bytes) -> tuple[str, str]:
+    """Detecta o algoritmo (RS384 ou ES384) e calcula o kid (impressão digital, RFC 7638)."""
+    publica = serialization.load_pem_private_key(chave_pem, password=None).public_key()
+    if isinstance(publica, rsa.RSAPublicKey):
+        n = publica.public_numbers()
+        membros = {"e": _inteiro(n.e), "kty": "RSA", "n": _inteiro(n.n)}
+        algoritmo = "RS384"
+    elif isinstance(publica, ec.EllipticCurvePublicKey) and publica.curve.name == "secp384r1":
+        n = publica.public_numbers()
+        membros = {
+            "crv": "P-384",
+            "kty": "EC",
+            "x": _b64url(n.x.to_bytes(48, "big")),
+            "y": _b64url(n.y.to_bytes(48, "big")),
+        }
+        algoritmo = "ES384"
+    else:
+        raise ValueError("tipo de chave não suportado")
+    texto = json.dumps(membros, separators=(",", ":"), sort_keys=True)
+    digest = hashes.Hash(hashes.SHA256())
+    digest.update(texto.encode())
+    return algoritmo, _b64url(digest.finalize())
 
 
 def _host_local(url: str) -> bool:
@@ -174,12 +224,16 @@ class ClickPalmClient:
             "jti": uuid.uuid4().hex,  # uso único: outro a cada chamada
         }
         try:
+            algoritmo, kid_calculado = _algoritmo_e_kid(chave)
             return jwt.encode(
-                claims, chave, algorithm=ALGORITMO, headers={"kid": self.config.kid, "typ": "JWT"}
+                claims,
+                chave,
+                algorithm=algoritmo,
+                headers={"kid": self.config.kid or kid_calculado, "typ": "JWT"},
             )
         except Exception as erro:  # chave em formato inválido
             raise ErroApi(
-                "A chave privada não está em um formato válido (esperado: PEM RSA).",
+                "A chave privada não está em um formato válido (esperado: PEM PKCS8, RSA ou EC P-384).",
                 type(erro).__name__,
             ) from erro
 
