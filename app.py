@@ -74,7 +74,7 @@ fonte = st.segmented_control(
 if fonte == "Buscar via API":
     configuracao, faltando = carregar_configuracao(st.secrets)
     if configuracao is None:
-        st.text_input("ID do paciente", disabled=True)
+        st.text_input("Identificador", disabled=True)
         st.button("Gerar visualização", disabled=True)
         st.caption(
             "A busca via API não está configurada neste computador. "
@@ -83,7 +83,7 @@ if fonte == "Buscar via API":
         with st.expander("Detalhes técnicos"):
             st.code("Configuração ausente: " + ", ".join(faltando))
     else:
-        id_paciente = st.text_input("ID do paciente", max_chars=10)
+        id_paciente = st.text_input("Identificador", max_chars=10)
         if st.button("Gerar visualização"):
             try:
                 id_valido = validar_id_paciente(id_paciente)

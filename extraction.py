@@ -105,7 +105,7 @@ def validar_id_paciente(texto: str) -> str:
     id_paciente = (texto or "").strip()
     if not _ID_PACIENTE.fullmatch(id_paciente):
         raise ErroApi(
-            "Informe o ID do paciente: apenas números, sem zeros à esquerda, com até 10 dígitos."
+            "Informe o identificador: apenas números, sem zeros à esquerda, com até 10 dígitos."
         )
     return id_paciente
 
@@ -342,13 +342,13 @@ class ClickPalmClient:
     def _erro_fhir(self, resposta):
         codigo = resposta.status_code
         mensagens = {
-            400: "A API recusou o pedido. Confira o ID do paciente.",
+            400: "A API recusou o pedido. Confira o identificador informado.",
             401: "A API não aceitou a autorização deste aplicativo. Tente de novo; se persistir, "
                  "confira a configuração.",
-            403: "O cadastro deste aplicativo não permite ler este paciente.",
-            404: "Paciente não encontrado na API.",
+            403: "O acesso deste aplicativo não está liberado para esta consulta. Verifique o pré-cadastro e a liberação junto à ClickPalm.",
+            404: "Nada foi encontrado na API para o identificador informado.",
             406: "A API não entrega o documento neste formato.",
-            412: "Mais de um paciente corresponde ao identificador informado.",
+            412: "Mais de um registro corresponde ao identificador informado.",
             429: "Limite de requisições da API atingido. Aguarde alguns segundos e tente de novo.",
             503: "A base clínica da ClickPalm está indisponível no momento. Tente de novo em instantes.",
         }
