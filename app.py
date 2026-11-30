@@ -74,7 +74,8 @@ fonte = st.segmented_control(
 if fonte == "Buscar via API":
     configuracao, faltando = carregar_configuracao(st.secrets)
     if configuracao is None:
-        st.text_input("Identificador", disabled=True)
+        st.radio("Buscar por", ["ID do paciente", "CPF"], horizontal=True, disabled=True)
+        st.text_input("ID do paciente na ClickPalm", disabled=True)
         st.button("Gerar visualização", disabled=True)
         st.caption(
             "A busca via API não está configurada neste computador. "
@@ -83,16 +84,39 @@ if fonte == "Buscar via API":
         with st.expander("Detalhes técnicos"):
             st.code("Configuração ausente: " + ", ".join(faltando))
     else:
-        id_paciente = st.text_input("Identificador", max_chars=10)
+        busca = st.radio("Buscar por", ["ID do paciente", "CPF"], horizontal=True)
+        por_cpf = busca == "CPF"
+        if por_cpf:
+            valor = st.text_input(
+                "CPF do paciente",
+                max_chars=14,
+                placeholder="Somente números",
+                help=(
+                    "CPF com 11 dígitos; pontos e traço são aceitos. Ele é enviado à API sem "
+                    "aparecer no endereço e não é guardado pela ferramenta."
+                ),
+            )
+        else:
+            valor = st.text_input(
+                "ID do paciente na ClickPalm",
+                max_chars=10,
+                placeholder="Somente números",
+                help=(
+                    "Número do paciente na ClickPalm (campo pessoa_id): apenas dígitos, "
+                    "sem zeros à esquerda, com até 10 dígitos. Não é o CPF."
+                ),
+            )
         if st.button("Gerar visualização"):
             try:
-                id_valido = validar_id_paciente(id_paciente)
                 cliente = st.session_state.get("cliente_api")
                 if cliente is None or cliente.config != configuracao:
                     cliente = ClickPalmClient(configuracao)
                     st.session_state["cliente_api"] = cliente
                 with st.spinner("Buscando o documento na API..."):
-                    documento = cliente.buscar_resumo(id_valido)
+                    if por_cpf:
+                        documento = cliente.buscar_resumo_por_cpf(valor)
+                    else:
+                        documento = cliente.buscar_resumo(validar_id_paciente(valor))
             except ErroApi as erro:
                 st.session_state.pop("dados", None)
                 st.session_state.pop("contexto", None)

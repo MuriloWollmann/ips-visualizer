@@ -63,7 +63,7 @@ Ferramenta desenvolvida por **Murilo Antonio Wollmann** como parte do Trabalho d
 
 **Fonte dos dados**
 
-O documento pode ser obtido pelas opções do seletor no topo da página, que são a consulta à API da plataforma ClickPalm, a partir de um identificador informado na tela, e a colagem direta do documento em formato JSON. A consulta à API só fica disponível quando o acesso foi configurado no computador onde a ferramenta roda; sem isso, o campo aparece desabilitado e a colagem de JSON continua funcionando. A consulta é feita no momento do pedido, e o documento não é guardado.
+O documento pode ser obtido pelas opções do seletor no topo da página, que são a consulta à API da plataforma ClickPalm, a partir do ID do paciente na ClickPalm ou do CPF, informados na tela, e a colagem direta do documento em formato JSON. A consulta à API só fica disponível quando o acesso foi configurado no computador onde a ferramenta roda; sem isso, o campo aparece desabilitado e a colagem de JSON continua funcionando. A consulta é feita no momento do pedido, e o documento não é guardado.
 
 Os dados exibidos são os que a plataforma de origem registra e disponibiliza; a ferramenta não os complementa.
 
@@ -73,9 +73,9 @@ A consulta pela API depende de um pré-cadastro junto à ClickPalm: sem ele, a f
 
 1. **Acesso cadastrado na ClickPalm.** O acesso da aplicação à API é cadastrado na ClickPalm. As credenciais desse acesso (o identificador do cliente e a chave privada) são configuradas no computador onde a ferramenta roda, fora do código, e a chave privada nunca fica no repositório.
 2. **Pedido de liberação.** O pedido de liberação de acesso é feito no portal da API FHIR da ClickPalm (fhir.homolog.clickpalm.com.br/portal), com a organização, a finalidade e o prazo desejado. O e-mail do solicitante é confirmado por um código, e a equipe da ClickPalm analisa o pedido e informa a decisão por e-mail. O andamento pode ser acompanhado nesse mesmo portal com o número de protocolo e o código de acompanhamento.
-3. **Consulta.** Com o acesso configurado, a ferramenta se autentica na API e solicita o resumo do paciente com o identificador informado na tela. O documento vem do prontuário do paciente na ClickPalm.
+3. **Consulta.** Com o acesso configurado, a ferramenta se autentica na API e solicita o resumo do paciente conforme a opção escolhida na tela: pelo ID do paciente, que é o número do paciente na ClickPalm (campo pessoa_id), ou pelo CPF. O CPF é enviado no corpo do pedido, sem aparecer no endereço, e a ferramenta não o guarda; é a API que confere se ele é válido, e ela responde que não encontrou o paciente quando o CPF não existe. O documento vem do prontuário do paciente na ClickPalm.
 
-O cadastro e o pedido de liberação são feitos junto à ClickPalm, no portal da API; esta ferramenta não os realiza. Qual identificador a API aceita nessa consulta, e o efeito da aprovação do pedido sobre o acesso a cada paciente, dependem de confirmação com a plataforma. Se a API recusar o acesso ou não encontrar o registro, a ferramenta explica o motivo em uma mensagem.
+O cadastro e o pedido de liberação são feitos junto à ClickPalm, no portal da API; esta ferramenta não os realiza. A busca por CPF depende de o acesso cadastrado na ClickPalm permitir essa consulta. O efeito da aprovação do pedido sobre o acesso a cada paciente depende de confirmação com a plataforma. Se a API recusar o acesso ou não encontrar o registro, a ferramenta explica o motivo em uma mensagem.
 
 **Como usar**
 

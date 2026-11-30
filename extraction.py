@@ -2,7 +2,8 @@
 
 O aplicativo entra na API como serviço de backend SMART: assina um JWT (client_assertion)
 com a chave privada, troca-o por um token de 5 minutos (client_credentials, escopo
-sistema, por tipo de recurso) e pede o resumo do paciente (GET /fhir/Patient/{id}/$summary).
+sistema, por tipo de recurso) e pede o resumo do paciente: por ID (GET /fhir/Patient/{id}/$summary)
+ou por CPF (POST /fhir/Patient/$summary com o parâmetro identifier, que mantém o CPF fora da URL).
 
 Esta camada só obtém o documento: devolve o JSON bruto, sem interpretar o conteúdo.
 """
@@ -44,6 +45,8 @@ VARIAVEIS = (
 # Opcional (CLICKPALM_KID): se ausente, o kid é calculado da chave (impressão digital RFC 7638).
 
 _ID_PACIENTE = re.compile(r"[1-9][0-9]{0,9}")
+# Sistema do CPF no parâmetro identifier; pode ser outro na instância (CLICKPALM_CPF_SYSTEM).
+SISTEMA_CPF = "https://saude.gov.br/fhir/sid/cpf"
 
 
 class ErroApi(Exception):
@@ -61,6 +64,7 @@ class ConfigApi:
     client_id: str
     kid: str  # vazio = calculado da chave
     caminho_chave: str
+    sistema_cpf: str = SISTEMA_CPF
 
 
 def carregar_configuracao(*fontes) -> tuple["ConfigApi | None", list[str]]:
@@ -93,11 +97,21 @@ def carregar_configuracao(*fontes) -> tuple["ConfigApi | None", list[str]]:
         if candidato and str(candidato).strip():
             kid = str(candidato).strip()
             break
+    sistema_cpf = SISTEMA_CPF
+    for fonte in (*fontes, os.environ):
+        try:
+            candidato = fonte.get("CLICKPALM_CPF_SYSTEM") if fonte is not None else None
+        except Exception:
+            candidato = None
+        if candidato and str(candidato).strip():
+            sistema_cpf = str(candidato).strip()
+            break
     return ConfigApi(
         base_url=valores["CLICKPALM_BASE_URL"].rstrip("/"),
         client_id=valores["CLICKPALM_CLIENT_ID"],
         kid=kid,
         caminho_chave=valores["CLICKPALM_PRIVATE_KEY_PATH"],
+        sistema_cpf=sistema_cpf,
     ), []
 
 
@@ -105,9 +119,17 @@ def validar_id_paciente(texto: str) -> str:
     id_paciente = (texto or "").strip()
     if not _ID_PACIENTE.fullmatch(id_paciente):
         raise ErroApi(
-            "Informe o identificador: apenas números, sem zeros à esquerda, com até 10 dígitos."
+            "Informe o ID do paciente na ClickPalm: apenas números, sem zeros à esquerda, com até 10 dígitos (não é o CPF)."
         )
     return id_paciente
+
+
+def normalizar_cpf(texto: str) -> str:
+    """Só os dígitos do CPF. A validade dos dígitos verificadores quem confere é a API."""
+    cpf = re.sub(r"\D", "", texto or "")
+    if len(cpf) != 11:
+        raise ErroApi("Informe o CPF com 11 dígitos (pontos e traço são aceitos).")
+    return cpf
 
 
 def _b64url(dados: bytes) -> str:
@@ -311,9 +333,27 @@ class ClickPalmClient:
         """Devolve o JSON bruto do Bundle IPS (GET /fhir/Patient/{id}/$summary)."""
         id_paciente = validar_id_paciente(id_paciente)
         url = f"{self.config.base_url}/fhir/Patient/{id_paciente}/$summary"
+        return self._obter_resumo(url, None, "id")
+
+    def buscar_resumo_por_cpf(self, cpf: str) -> str:
+        """Devolve o JSON bruto do Bundle IPS pelo CPF (POST /fhir/Patient/$summary).
+
+        O CPF vai no corpo do pedido, não na URL, para não aparecer em logs de acesso.
+        """
+        cpf = normalizar_cpf(cpf)
+        url = f"{self.config.base_url}/fhir/Patient/$summary"
+        corpo = {
+            "resourceType": "Parameters",
+            "parameter": [
+                {"name": "identifier", "valueString": f"{self.config.sistema_cpf}|{cpf}"}
+            ],
+        }
+        return self._obter_resumo(url, corpo, "cpf")
+
+    def _obter_resumo(self, url: str, corpo, alvo: str) -> str:
         renovou = False
         for tentativa in range(MAX_TENTATIVAS):
-            resposta = self._get(url, self._token())
+            resposta = self._get(url, self._token(), corpo)
             codigo = resposta.status_code
             if codigo == 200:
                 return resposta.text
@@ -324,31 +364,37 @@ class ClickPalmClient:
             if codigo in (429, 503) and tentativa < MAX_TENTATIVAS - 1:
                 self._esperar(resposta)
                 continue
-            self._erro_fhir(resposta)
+            self._erro_fhir(resposta, alvo)
         raise ErroApi("Não foi possível obter o documento da API.")  # pragma: no cover
 
-    def _get(self, url: str, token: str):
+    def _get(self, url: str, token: str, corpo=None):
+        cabecalhos = {"Authorization": f"Bearer {token}", "Accept": "application/fhir+json"}
         try:
-            return self._http.get(
-                url,
-                headers={"Authorization": f"Bearer {token}", "Accept": "application/fhir+json"},
-                timeout=TIMEOUT_FHIR,
+            if corpo is None:
+                return self._http.get(url, headers=cabecalhos, timeout=TIMEOUT_FHIR)
+            cabecalhos["Content-Type"] = "application/fhir+json"
+            return self._http.post(
+                url, headers=cabecalhos, data=json.dumps(corpo), timeout=TIMEOUT_FHIR
             )
         except requests.RequestException as erro:
             raise ErroApi(
                 "Não foi possível conectar à API da ClickPalm.", f"{type(erro).__name__}: {erro}"
             ) from erro
 
-    def _erro_fhir(self, resposta):
+    def _erro_fhir(self, resposta, alvo: str = "id"):
         codigo = resposta.status_code
+        por_cpf = alvo == "cpf"
         mensagens = {
-            400: "A API recusou o pedido. Confira o identificador informado.",
+            400: "A API recusou o pedido. Confira o CPF informado (os dígitos verificadores precisam ser válidos)."
+                 if por_cpf else "A API recusou o pedido. Confira o ID do paciente informado.",
             401: "A API não aceitou a autorização deste aplicativo. Tente de novo; se persistir, "
                  "confira a configuração.",
             403: "O acesso deste aplicativo não está liberado para esta consulta. Verifique o pré-cadastro e a liberação junto à ClickPalm.",
-            404: "Nada foi encontrado na API para o identificador informado.",
+            404: "Nenhum paciente foi encontrado na API para o CPF informado."
+                 if por_cpf else "Nada foi encontrado na API para o ID do paciente informado.",
             406: "A API não entrega o documento neste formato.",
-            412: "Mais de um registro corresponde ao identificador informado.",
+            412: "Mais de um paciente corresponde ao CPF informado."
+                 if por_cpf else "Mais de um registro corresponde ao ID do paciente informado.",
             429: "Limite de requisições da API atingido. Aguarde alguns segundos e tente de novo.",
             503: "A base clínica da ClickPalm está indisponível no momento. Tente de novo em instantes.",
         }
