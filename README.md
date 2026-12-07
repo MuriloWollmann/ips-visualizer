@@ -334,6 +334,8 @@ ips-visualizer/
 
 ## Como citar
 
+O texto completo do trabalho está disponível em [`docs/TCC.pdf`](docs/TCC.pdf).
+
 > WOLLMANN, Murilo Antonio. **Representação visual do International Patient Summary (IPS) estruturado em FHIR**. 2026. Trabalho de Conclusão de Curso (Graduação em Ciência da Computação) – Universidade de Santa Cruz do Sul, Santa Cruz do Sul, 2026.
 
 ## Autoria
