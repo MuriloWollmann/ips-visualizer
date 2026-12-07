@@ -66,8 +66,6 @@ A ferramenta recebe um documento IPS (colado em JSON ou obtido da API da platafo
 
 ## Demonstração
 
-<!-- Adicione as capturas de tela em docs/img/ com estes nomes. -->
-
 | Tela inicial | Resumo e linhas do tempo |
 |:---:|:---:|
 | ![Tela inicial](docs/img/tela-inicial.png) | ![Linhas do tempo](docs/img/linhas-do-tempo.png) |
