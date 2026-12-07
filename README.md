@@ -202,7 +202,7 @@ A opção **Buscar via API** só é habilitada quando o acesso está configurado
 A consulta depende de um pré-cadastro junto à ClickPalm:
 
 1. O acesso da aplicação à API é cadastrado na ClickPalm (identificador do cliente e chave pública correspondente à sua chave privada).
-2. A liberação do acesso é solicitada no portal da API FHIR da ClickPalm, informando organização, finalidade e prazo. O e-mail é confirmado por código, a equipe analisa o pedido e a decisão chega por e-mail; o andamento é acompanhado pelo número de protocolo.
+2. A liberação do acesso é solicitada no [portal da API FHIR da ClickPalm](https://fhir.homolog.clickpalm.com.br/portal) (ambiente de homologação), informando organização, finalidade e prazo. O e-mail é confirmado por código, a equipe analisa o pedido e a decisão chega por e-mail; o andamento é acompanhado pelo número de protocolo.
 3. Aprovado o acesso, configure as credenciais abaixo.
 
 ### 2. Credenciais
