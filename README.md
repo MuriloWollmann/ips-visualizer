@@ -105,35 +105,11 @@ Quando um item não tem data de fim, a barra só se estende até "hoje" se a sit
 
 A aplicação é organizada em três camadas, com responsabilidades separadas, e o módulo principal (`app.py`, executado pelo Streamlit) orquestra a chamada delas a cada requisição.
 
-```mermaid
-flowchart TD
-    U([Usuário]) --> APP[app.py<br/>Orquestração · Streamlit]
+<p align="center">
+  <img src="docs/img/arquitetura.png" alt="Arquitetura da solução: ClickPalm como fonte de dados; camadas de extração, transformação e renderização, com a orquestração (Streamlit); e o usuário" width="560" />
+</p>
 
-    subgraph EXT [Camada de extração · extraction.py]
-        direction TB
-        API[ClickPalmClient<br/>SMART backend services]
-        COLAR[Colar JSON]
-    end
-
-    subgraph TRA [Camada de transformação · transformation.py]
-        MAP[IpsVisualizationMapper<br/>normaliza · faz o parsing · mapeia por seção]
-    end
-
-    subgraph REN [Camada de renderização · rendering.py · export.py]
-        TL[Linhas do tempo<br/>Plotly]
-        PI[Post-its<br/>HTML e CSS]
-        PDF[PDF de página única<br/>Plotly + kaleido]
-    end
-
-    CP[(API FHIR<br/>ClickPalm)] --> API
-    APP --> EXT
-    API --> MAP
-    COLAR --> MAP
-    MAP -- dataclasses --> TL
-    MAP -- dataclasses --> PI
-    TL --> PDF
-    PI --> PDF
-```
+<p align="center"><sub>Arquitetura da solução de visualização de documentos IPS estruturados em FHIR.</sub></p>
 
 **Camada de extração.** Só **obtém** o documento e devolve o JSON bruto, sem interpretá-lo. Entra na API como _serviço de backend SMART_: assina um JWT (`client_assertion`) com a chave privada, troca-o por um token de acesso de 5 minutos (`client_credentials`) e consulta o resumo do paciente. O token é reutilizado enquanto válido e renovado quando necessário, e o limite de requisições informado pela API é respeitado. Falhas (configuração ausente, rede indisponível, credenciais recusadas, paciente não encontrado, limite de requisições) viram mensagens em linguagem simples.
 
