@@ -49,7 +49,7 @@ O **IPS Visualizer** responde à pergunta: _como automatizar a geração de repr
 
 A ferramenta recebe um documento IPS (colado em JSON ou obtido da API da plataforma **ClickPalm**) e o apresenta organizado por seção, com a técnica visual adequada a cada tipo de dado. Ela **apresenta o que o documento traz**: não altera, não corrige e não interpreta clinicamente os dados.
 
-> Projeto desenvolvido como Trabalho de Conclusão de Curso em Ciência da Computação da **UNISC** (2026), com o título _Representação visual do International Patient Summary (IPS) estruturado em FHIR_, sob orientação da Profa. Dra. Daniela Duarte da Silva Bagatini, no contexto da plataforma ClickPalm.
+> Projeto desenvolvido como Trabalho de Conclusão de Curso em Ciência da Computação da **UNISC** (2026), com o título _Representação visual do International Patient Summary (IPS) estruturado em FHIR_, sob orientação da Profa. Dra. Daniela Duarte da Silva Bagatini, no contexto da plataforma ClickPalm. O texto completo está em [`docs/TCC.pdf`](docs/TCC.pdf).
 
 ## Funcionalidades
 
@@ -309,6 +309,8 @@ ips-visualizer/
 - Implementar as melhorias identificadas na avaliação de usabilidade: painel de dados do paciente evidentemente expansível, indicação explícita de procedimentos sem data de fim e fonte maior.
 
 ## Como citar
+
+O texto completo do trabalho, em sua versão final, está disponível em [`docs/TCC.pdf`](docs/TCC.pdf).
 
 > WOLLMANN, Murilo Antonio. **Representação visual do International Patient Summary (IPS) estruturado em FHIR**. 2026. Trabalho de Conclusão de Curso (Graduação em Ciência da Computação) – Universidade de Santa Cruz do Sul, Santa Cruz do Sul, 2026.
 
